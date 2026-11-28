@@ -184,10 +184,10 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
           <figcaption><h2>25분씩<br />대화하고 자리를 바꿔요</h2></figcaption>
         </figure>
         <ol className="steps">
-          <li><span className="n">1</span><h3>신청</h3><p>나이·직업·성함·성별·연락처·사진을 요청드려요.</p></li>
-          <li><span className="n">2</span><h3>호스트 선정 · 입금</h3><p>호스트 확인 후 선정 문자를 전달드려요. 6시간 내로 입금해주시면 확정이에요.</p></li>
-          <li><span className="n">3</span><h3>사전익명채팅 (모임 D-2)</h3><p>매칭된 나만의 남·여사친과 미리 대화하고 서로의 이상형을 미리 파악해둬요.</p></li>
-          <li><span className="n">4</span><h3>모임 당일</h3><p>OT 및 파트너와 대화 10분 → 대화 25분 → 로테이션 진행 → 마지막 대화 후 선택 및 마무리 → 2차는 자유</p></li>
+          <li><span className="n">1</span><h3>신청, 좋은 분들만 모시고 싶어서요.</h3><p>나이·직업·성함·성별·연락처·사진을 요청드려요.</p></li>
+          <li><span className="n">2</span><h3>호스트 선정 · 입금</h3><p>호스트 확인 후 선정 문자를 전달드려요.<br />6시간 내로 입금해주시면 확정이에요.</p></li>
+          <li><span className="n">3</span><h3>사전익명채팅 (모임 D-2)</h3><p>매칭된 나만의 남·여사친과 미리 대화하고<br />모임날 서로의 마니또가 되어줘요.</p></li>
+          <li><span className="n">4</span><h3>모임 당일</h3><p>오프닝, 내 남·여사친과 대화 10분 → 테이블 대화 25분 → 로테이션 → 반복 후 최종선택 및 마무리 → 2차는 자유</p></li>
         </ol>
       </section>
 
@@ -205,8 +205,7 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
 
       <section className="fu" id="apply-form">
         <div className="end">
-          <h2>광화문 직장인들을 위한<br />올해 마지막 연말모임(선착순)</h2>
-          <p className="due">12/10(목) 오전 9시 신청 마감 · 최소 8 : 8 ~ 최대 10 : 10</p>
+          <h2>2535 광화문 직장인<br />로테이션 소셜링 신청서</h2>
           {priceLine}
           {closed ? <p className="closed">이번 모집은 마감됐어요. 다음 모임 소식은 {ig}에서 알려드릴게요.</p> : <ApplyForm />}
           <button className="gbtn" type="button" onClick={share}>친구에게 공유하기</button>
