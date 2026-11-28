@@ -22,6 +22,9 @@ export async function POST(req: Request) {
   if (!rows.length && p === DEMO_PHONE) return gw ? fail('더미 게스트(010 0000 0000)로 광화문 모임에 신청하고 승인해 두세요.', 404) : enterDemo();
   if (!rows.length) return fail('승인된 신청을 찾지 못했어요. 신청할 때 쓴 번호인지 확인해주세요.', 404);
   // 여러 번 참가했다면 아직 안 끝난(시작 12시간 전 이후) 가장 가까운 행사, 없으면 가장 최근 행사
+  // 호스트가 '닫기'로 잠근 지난 모임은 건너뛰고 열려 있는 모임으로 들어간다 (모두 잠겼으면 아래에서 '끝난 모임')
+  const live = (await Promise.all(rows.map(async (r) => ((await isLocked(r.ev.id)) ? null : r)))).filter((r): r is (typeof rows)[number] => !!r);
+  if (live.length) rows.splice(0, rows.length, ...live);
   const since = Date.now() - 12 * 3600e3, t = (r: (typeof rows)[number]) => new Date(r.ev.starts_at).getTime();
   const pick = rows.filter((r) => t(r) >= since).sort((a, b) => t(a) - t(b))[0] ?? rows.sort((a, b) => t(b) - t(a))[0];
   if (await isLocked(pick.ev.id)) return fail('끝난 모임이에요. 다음 모임에서 만나요!', 403);
