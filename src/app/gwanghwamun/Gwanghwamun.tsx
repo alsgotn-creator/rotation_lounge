@@ -113,8 +113,8 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
             </g>
           </svg>
         </div>
-        <p className="desc">광화문 직장인만 모이는 2535 소셜링.<br />모임 전 랜덤으로 남사친, 여사친이 정해져요.<br />서로 이상형에 가까운 이성을 찾아 추천해줘요.</p>
-        <ul className="tags"><li>혼자 와도 OK</li><li>신분확인 철저</li><li>포틀럭 모임</li></ul>
+        <p className="desc">매일 지나치던 광화문,<br />오늘은 옷깃이 스쳐보면 어떨까요?<br />금요일 저녁 광화문 직장인만 모이는 연말 모임<br />간식 하나, 설렘 하나 들고 오세요</p>
+        <ul className="tags"><li>직장인 인증</li><li>앱으로 진행</li><li>포틀럭 모임</li></ul>
       </section>
 
       <section className="when">
