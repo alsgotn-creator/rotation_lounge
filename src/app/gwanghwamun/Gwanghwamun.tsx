@@ -206,14 +206,9 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
       <section className="fu" id="apply-form">
         <div className="end">
           <h2>2535 광화문 직장인<br />로테이션 소셜링 신청서</h2>
-          {priceLine}
+          {closed && priceLine}
           {closed ? <p className="closed">이번 모집은 마감됐어요. 다음 모임 소식은 {ig}에서 알려드릴게요.</p> : <ApplyForm />}
           <button className="gbtn" type="button" onClick={share}>친구에게 공유하기</button>
-          <p className="qn">유의사항</p>
-          <ul className="notes">
-            <li>광화문, 종각, 을지로 직장인만 참여 가능합니다 (명함 랜덤확인 예정)</li>
-            <li>입금계좌는 모임 수락 후 안내드려요. 참가비는 {won(PRICE)}이에요. 입금해주셔야 참가 신청됩니다.</li>
-          </ul>
         </div>
       </section>
 

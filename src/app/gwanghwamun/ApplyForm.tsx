@@ -62,7 +62,7 @@ export default function ApplyForm() {
 
   if (done) return (
     <div className="gdone" role="status">
-      <b>신청서가 도착했어요</b>
+      <b>신청이 완료되었어요</b>
       <p>호스트가 한 분 한 분 직접 보고 수락해요.<br />입금계좌는 모임 수락 후 안내드려요.</p>
       <a className="gbtn" href={`/status/${done}`}>내 신청 상태 보기</a>
       <small>이 링크를 저장해두면 언제든 결과를 확인할 수 있어요.</small>
