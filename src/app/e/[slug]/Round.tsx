@@ -71,14 +71,14 @@ function Topic({ slug, round, total, topic, onChange }: { slug: string; round: n
   );
 }
 
-export function Reveal({ p, fresh, kw }: { p: Profile; fresh: boolean; kw: string[] }) {
+export function Reveal({ p, fresh, kw, noInfo = false }: { p: Profile; fresh: boolean; kw: string[]; noInfo?: boolean }) {
   const [open, setOpen] = useState(false); // 컬러칩을 누르면 유형 풀이
   return (
     <div className="rv-box">
       {fresh && <span className="rv-new">✦ 방금 공개</span>}
-      <div className="rv-grid">
+      {!noInfo && <div className="rv-grid">
         {[['나이', `${p.age}세`], ['직업', p.job], ['사는 곳', p.area], ['MBTI', p.mbti]].filter(([, v]) => v).map(([k, v]) => <div key={k}><small>{k}</small><b>{v}</b></div>)}
-      </div>
+      </div>}
       {kw.length > 0 && <div className="lg-kw rv-kw">{kw.map((k) => <span key={k}>{k}</span>)}</div>}
       {p.similar !== null && <p className={`rv-sim${p.best ? ' best' : ''}`}>
         {p.best && <b>✦ 오늘 이성 중 나와 가장 비슷한 분이에요</b>}
@@ -132,7 +132,7 @@ export default function Round({ slug, view, offsetMs, onRefresh, me }: { slug: s
 
   return (
     <main className="rnd">
-      <div className="lg-top"><span className="logo">플러팅<i>.</i>라운지</span></div>
+      {!view.double && <div className="lg-top"><span className="logo">플러팅<i>.</i>라운지</span></div>}
       <header className="rnd-head">
         <h1>만남 {round.no}<em> / {round.total}</em></h1>
         {chip && <span className="rnd-chip">{chip}</span>}
@@ -150,14 +150,14 @@ export default function Round({ slug, view, offsetMs, onRefresh, me }: { slug: s
           <article className="pc" key={p.id}>
             <b className="pc-ho">{ho(p.gender, p.number)}{p.id === mate?.id && <small> · 파트너</small>}</b>
             {view.met[p.id]
-              ? <Reveal p={view.met[p.id]} fresh={fresh.has(p.id)} kw={p.keywords} />
-              : <p className="pc-wait">{view.double ? <>나이 · 직업 · MBTI는<br /><b>5분 뒤</b> 공개</> : <>나이 · 직업 · 사는 곳 · MBTI는 <b>5분 뒤</b>에 공개돼요</>}</p>}
+              ? <Reveal p={view.met[p.id]} fresh={fresh.has(p.id)} kw={p.keywords} noInfo={view.double} />
+              : view.double ? null /* 신상정보는 대화로 알아간다 */ : <p className="pc-wait">나이 · 직업 · 사는 곳 · MBTI는 <b>5분 뒤</b>에 공개돼요</p>}
           </article>
         ))}
       </section>
 
       {!view.double && round.partners.length > 0 && <GameSheet slug={slug} game={view.game} onChange={onRefresh} />}
-      {round.partners.length > 0 && !hasProfile && (
+      {!view.double && round.partners.length > 0 && !hasProfile && (
         <div className="rnd-why">
           <p><span>신상정보를 바로 안 보여주는 이유는요, 조건과 정보를 모른 채,</span><span>그 사람 자체를 먼저 알아가길 바라는 컨셉이기 때문이에요.</span></p>
           <small>{view.double ? '위의 대화 주제나 테이블 위 종이를 보고 이야기해도 좋아요.' : '대화를 도와줄 위의 게임이나 테이블 위 종이를 보고 이야기해도 좋아요.'}</small>

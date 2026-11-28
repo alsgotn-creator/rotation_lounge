@@ -81,7 +81,7 @@ function useSignups(slug: string) {
   return { on, busy, err, toggle };
 }
 
-function AfterParty({ s, onDone }: { s: ReturnType<typeof useSignups>; onDone: () => void }) {
+function AfterParty({ s, onDone, double }: { s: ReturnType<typeof useSignups>; onDone: () => void; double: boolean }) {
   const joined = s.on.includes('afterparty');
   return (
     <section className="cls-ap">
@@ -89,11 +89,11 @@ function AfterParty({ s, onDone }: { s: ReturnType<typeof useSignups>; onDone: (
       <h3>오늘 뒷풀이 모임</h3>
       <ul>
         <li>남녀 3명 이상 모이면 진행돼요</li>
-        <li>장소는 호스트가 <b>문토</b>로 전달드려요</li>
+        <li>{double ? '장소는 호스트가 공지해드려요' : <>장소는 호스트가 <b>문토</b>로 전달드려요</>}</li>
       </ul>
-      <button className={`btn${joined ? ' sub' : ''}`} disabled={s.busy === 'afterparty'} onClick={async () => { if (await s.toggle('afterparty')) onDone(); }}>
+      {!double && <button className={`btn${joined ? ' sub' : ''}`} disabled={s.busy === 'afterparty'} onClick={async () => { if (await s.toggle('afterparty')) onDone(); }}>
         {joined ? '✓ 뒷풀이 참여 신청했어요 · 취소하려면 눌러요' : '뒷풀이 참여할게요'}
-      </button>
+      </button>}
     </section>
   );
 }
@@ -131,7 +131,7 @@ export default function Closing({ view, me, slug, double = false }: { view: Play
       <p className="ds" style={{ textAlign: 'center' }}>서로 마음이 닿은 분들께는<br />1시간 이내로 따로 연락드릴게요.</p>
 
       {/* 오늘 뒷풀이가 맨 먼저 */}
-      <AfterParty s={signups} onDone={bye} />
+      <AfterParty s={signups} onDone={bye} double={double} />
 
       <ReviewBox slug={slug} onDone={bye} />
 
@@ -145,7 +145,7 @@ export default function Closing({ view, me, slug, double = false }: { view: Play
       )}
 
       {/* 리뷰 → 신청 버튼 3개 */}
-      <Offers s={signups} />
+      {!double && <Offers s={signups} />}
 
       <button type="button" className="btn sub cls-leave" onClick={() => leave(double)}>나가기</button>
     </main>

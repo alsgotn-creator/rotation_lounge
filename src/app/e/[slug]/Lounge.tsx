@@ -185,7 +185,6 @@ export default function Lounge({ slug, initial, when, loveType, onEdit, double =
       {/* 라운지 안에서 조그맣게 열리는 둘만의 채팅창 */}
       {showLounge && double && mini && team && <div id="lg-chat" className="lg-chat"><TeamChat mini slug={slug} team={team} reload={reload} onBack={() => setMini(false)} /></div>}
 
-      {showLounge && double && before && <div className="lg-idc"><IdealCloud lists={IDEAL} sample={IDEAL_SAMPLE} /></div>}
 
       <div className="ft">
         <button type="button" className={`lg-mine${typeOpen ? ' open' : ''}`} aria-expanded={typeOpen} onClick={() => setTypeOpen(!typeOpen)}>
