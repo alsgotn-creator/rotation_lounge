@@ -2,6 +2,7 @@ import 'server-only';
 import { db, hasDb, PHOTO_BUCKET } from './supabase';
 import { hash } from './auth';
 import { SAMPLE_EVENTS } from '../signup/data';
+import { PRICE } from '../../app/gwanghwamun/config';
 import { isGwanghwamun, toSession, type AppStatus, type EventRow, type Gender, type Session } from '../signup/rules';
 
 export const EVENT_COLS = 'id,slug,title,starts_at,venue,birth_from,birth_to,capacity_per_gender,apply_open,price,payment_due_days';
@@ -46,7 +47,9 @@ export async function nextGwanghwamun() {
 export async function getEvent(by: { id?: string; slug?: string }) {
   const q = db().from('events').select(EVENT_COLS);
   const { data } = await (by.id ? q.eq('id', by.id) : q.eq('slug', by.slug!)).maybeSingle();
-  return data as EventRow | null;
+  const e = data as EventRow | null;
+  // 광화문 모임의 참가비는 랜딩 설정(PRICE) 한 곳에서만 고친다: 이미 만든 모임의 DB 값(예전 가격)이 입금 안내에 남지 않게
+  return e && isGwanghwamun(e) ? { ...e, price: PRICE } : e;
 }
 
 export async function eventSeats(e: EventRow) {

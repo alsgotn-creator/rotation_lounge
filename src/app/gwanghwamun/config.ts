@@ -1,6 +1,6 @@
 /** 광화문연가 랜딩 설정. 날짜·가격·안내 표는 여기 한곳에서만 고친다 (날짜는 모두 한국 시간) */
 export const APPLY_END = '2026-12-10T09:00:00+09:00'; // 이때부터 신청 마감
-export const PRICE = 40000;
+export const PRICE = 42000;
 
 /** 모임 안내 표. 참가비 칸의 값은 가격 로직이 대신 그린다. '['로 시작하는 값은 '아직 미정' 모양으로 보인다 */
 export const INFO: [string, string][] = [
