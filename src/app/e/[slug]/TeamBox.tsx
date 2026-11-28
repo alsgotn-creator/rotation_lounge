@@ -42,8 +42,8 @@ export function TeamCard({ team, onOpen, chatFrom }: { team: TeamView | undefine
   if (team === undefined) return null;
   if (team === null) return (
     <section className="tm">
-      <h2 className="tm-t">{chatFrom ? `${md(chatFrom)}에 파트너가 공개돼요` : '파트너는 모임 이틀 전 공개돼요'}</h2>
-      <p className="ds">모임 당일 서로의 소개를 도와주고 이상형을 추천해줄 파트너가 정해져요. 공개되면 둘만의 채팅방이 열려요.</p>
+      <h2 className="tm-t">{chatFrom ? `${md(chatFrom)} 채팅방이 열려요` : '채팅방은 모임 이틀 전 열려요'}</h2>
+      <p className="ds">내 남, 여사친과 작당모의를 통해 즐거운 모임을 만들어보세요.<br />이상형을 얘기하거나 개인정보에 대해 얘기 나눠요.<br />사진과 연락처, 이름은 비공개이며 모임 당일 대화를 통해 알아가세요.</p>
     </section>
   );
   const p = team.partner;
