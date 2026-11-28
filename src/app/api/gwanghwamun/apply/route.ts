@@ -50,7 +50,6 @@ export async function POST(req: Request) {
   if (birthMsg) return fail(birthMsg.replace('이 일정은', '이번 모임은'));
   if (!isPhone(phone)) return fail('휴대폰 번호를 확인해주세요.');
   if (job.length < 2) return fail('직업을 적어주세요.');
-  if (ideal.length < 2) return fail('이상형을 적어주세요.');
   if (mbti === null) return fail('MBTI는 ENFP처럼 4글자로 적어주세요. 모르면 비워두셔도 돼요.');
   if (tails === null) return fail('마주치고 싶지 않은 분의 휴대폰 뒷번호 4자리를 확인해주세요.');
   if (!photos.length || !(f.get('photo') instanceof File)) return fail('얼굴이 나온 사진을 1장 이상 올려주세요.');

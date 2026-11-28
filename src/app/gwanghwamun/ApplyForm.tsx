@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import { PRICE, won } from './config';
 
 /** 사진을 긴 변 1080px JPEG로 줄인다 (Vercel 요청 4.5MB 제한 안에 2장이 들어가게). 못 읽는 형식이면 원본 그대로 */
 async function shrink(file: File): Promise<Blob> {
@@ -14,7 +13,7 @@ async function shrink(file: File): Promise<Blob> {
   } catch { return file; }
 }
 
-/** 광화문연가 신청서: 성별 · 이름 · 나이 · 직업 · MBTI · 연락처 · 이상형 · 호스트에게 · 사진 1~2장. 입금은 수락 뒤에 안내한다 */
+/** 광화문연가 신청서: 성별 · 이름 · 나이 · 직업 · MBTI · 연락처 · 키 · 자기소개 · 사진 1~2장. 입금은 수락 뒤에 안내한다 */
 export default function ApplyForm() {
   const [gender, setGender] = useState<'f' | 'm' | ''>('');
   const [drink, setDrink] = useState('');
@@ -45,7 +44,7 @@ export default function ApplyForm() {
     // 음주 여부와 동의 기록을 둘 칸이 아직 없어서 호스트가 보는 글 뒤에 붙인다
     // shortcut: applications 에 drink·consent 칸이 생기면 따로 보내기
     fd.set('message', `${String(fd.get('message') ?? '').trim()}
-[음주] ${drink === 'y' ? '마셔요' : '안 마셔요'} · [동의] 개인정보·환불정책`.trim());
+[음주] ${drink === 'y' ? '맥주정도는 마시죠' : '음료나 물 마실게요'} · [동의] 개인정보·환불정책`.trim());
     fd.set('from', new URLSearchParams(location.search).get('from') ?? ''); // 리틀리 링크는 ?from=insta
     const imgs = await Promise.all(photos.filter((p): p is File => !!p).map(shrink));
     if (imgs.reduce((n, b) => n + b.size, 0) > 4_200_000) return setErr('사진이 너무 커요. 다른 사진을 골라주세요.');
@@ -88,12 +87,11 @@ export default function ApplyForm() {
         <label><span>직업 또는 회사</span><input name="job" required maxLength={30} placeholder="예: IT 기획 / OO회사" /></label>
         <label><span>MBTI</span><input name="mbti" maxLength={4} autoCapitalize="characters" placeholder="예: ENFP" /></label>
       </div>
-      <label><span>키 (선택)</span><input name="traits" inputMode="numeric" maxLength={10} placeholder="예: 175" /></label>
-      <label><span>휴대폰 번호</span><input name="phone" type="tel" required inputMode="tel" maxLength={13} autoComplete="tel" placeholder="010-1234-5678" /></label>
       <div className="two">
-        <label><span>본인의 이상형</span><textarea name="ideal" required maxLength={200} rows={4} placeholder="끌리는 사람을 편하게 적어주세요" /></label>
-        <label><span>간단한 자기소개와 참여하고 싶은 이유가 있으실까요?</span><textarea name="message" required maxLength={300} rows={4} placeholder="편하게 적어주세요" /></label>
+        <label><span>휴대폰 번호</span><input name="phone" type="tel" required inputMode="tel" maxLength={13} autoComplete="tel" placeholder="010-1234-5678" /></label>
+        <label><span>키</span><input name="traits" inputMode="numeric" maxLength={10} placeholder="예: 175" /></label>
       </div>
+      <label><span>간단한 자기소개와 참여하고 싶은 이유</span><textarea name="message" required maxLength={300} rows={4} placeholder="편하게 적어주세요" /></label>
 
       <p className="qn">2. 얼굴이 나온 사진 (1~2장)</p>
       <div className="two">
@@ -108,15 +106,10 @@ export default function ApplyForm() {
       <label><span className="qn">3. 마주치고 싶지 않은 사람의 뒷번호를 입력해주세요 (선택)</span>
         <input name="avoidTails" inputMode="numeric" maxLength={40} placeholder="휴대폰 뒷번호 4자리, 여러 명이면 쉼표로 (예: 1234, 5678)" /></label>
 
-      <p className="qn">유의사항</p>
-      <ul className="notes">
-        <li>광화문, 종각, 을지로 직장인만 참여 가능합니다 (명함 랜덤확인 예정)</li>
-        <li>입금계좌는 모임 수락 후 안내드려요. 참가비는 {won(PRICE)}이에요. 입금해주셔야 참가 신청됩니다.</li>
-      </ul>
       <fieldset>
-        <legend className="qn">당일 음주 하시나요?</legend>
+        <legend className="qn">당일 음주 여부를 알려주세요</legend>
         <div className="seg">
-          {([['y', '맥주 마셔요'], ['n', '안 마셔요']] as const).map(([v, l]) => <button type="button" key={v} aria-pressed={drink === v} onClick={() => setDrink(v)}>{l}</button>)}
+          {([['y', '맥주정도는 마시죠'], ['n', '음료나 물 마실게요']] as const).map(([v, l]) => <button type="button" key={v} aria-pressed={drink === v} onClick={() => setDrink(v)}>{l}</button>)}
         </div>
         <p className="fine">이번 모임에서는 참가자분들을 위해 맥주를 준비할 예정이에요. (제로콜라·생수 가능)<br />※ 다과 및 주류 수량 파악을 위한 단순 참고용이며, 선정 결과와는 무관합니다.</p>
       </fieldset>

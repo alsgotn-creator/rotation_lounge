@@ -113,7 +113,7 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
             </g>
           </svg>
         </div>
-        <p className="desc">광화문·을지로 직장인만 모이는 로테이션 소셜링. 모임 전에 랜덤으로 정해진 남사친·여사친과 먼저 인사하고, 당일엔 게임하며 자연스럽게 가까워져요.</p>
+        <p className="desc">광화문 직장인만 모이는 2535 소셜링.<br />모임 전 랜덤으로 남사친, 여사친이 정해져요.<br />서로 이상형에 가까운 이성을 찾아 추천해줘요.</p>
         <ul className="tags"><li>혼자 와도 OK</li><li>신분확인 철저</li><li>포틀럭 모임</li></ul>
       </section>
 
@@ -136,20 +136,16 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
 
       <section className="fu">
         <h2>호스트의 인사</h2>
-        <div className="letter">
+        <div className="letter" style={{ backgroundImage: "linear-gradient(rgba(14,20,36,.84),rgba(14,20,36,.9)),url(/gwanghwamun/host-me.jpg)" }}>
           <p>안녕하세요, 광화문연가에 관심 가져주셔서 감사해요.<br />저도 광화문 근처 회사에 다니는 직장인이에요.</p>
-          <p>연말이 다가오던 어느 날, 옆자리 대리님이 이런 고민을 털어놓으셨어요.
+          <p>연말이 다가오던 어느 날, 옆자리 대리님이 소개팅에 다녀오시더니 이런 고민을 털어놓으셨어요.
             <q>새로운 사람 한 번 만나려면 5~6만 원씩 깨지고, 호흡도 너무 길어서 힘들어요 ㅠㅠ</q>
-            그래서 “광화문 주변 직장인들만 모아서 모임 열면 재밌을 거 같지 않아요? 훈남훈녀 진짜 많던데” 하고 여쭤봤더니 “좋은 아이디어인데요?” 하시더라고요. <span className="aside">(급하셔서 다 좋다고 하신 것 같긴 해요)</span></p>
-          <p>사실 제 부캐는 로테이션 소셜링 호스트예요. 사람과 사람을 잇는 걸 좋아하고, 바이브코딩으로 이 모임웹까지 직접 만든 디자이너이기도 하고요. 이번 모임도 이 모임웹으로 진행돼요.</p>
+            그래서 “광화문 주변 직장인들만 모아서 모임 열면 재밌을 거 같지 않아요? 훈남훈녀 진짜 많던데” 하고 여쭤봤더니 “좋은 아이디어인데요?” 하시더라고요.<span className="aside">(급하셔서 다 좋다고 하신 것 같긴해요)</span></p>
+          <p>모임을 열고 싶었던 이유는 제 부캐가 로테이션 소셜링 호스트이기 때문이에요. 사람과 사람을 잇는 걸 좋아하고, 바이브코딩으로 이 모임웹까지 직접 만든 디자이너이기도 하고요. 이번 모임도 이 모임웹으로 진행돼요.</p>
           <p>대리님과 같은 고민을 하는 분이 분명 더 계실 거예요. 아직 연말 계획이 없다면 용기 내서 신청해 보세요. 나머지는 제가 다 준비할게요. 좋은 분들만 모시고 싶어서, 신청서는 제가 한 분 한 분 직접 보고 수락할게요.</p>
           <p>궁금한 건 언제든 {ig}로 DM 주세요.<br />감기 조심하시고, 한 해 마무리 잘 하시길 바라요 :)</p>
           <p className="sign">호스트 옷깃 드림</p>
         </div>
-        <figure className="bleed me">
-          <img src="/gwanghwamun/host-me.jpg" width={900} height={1200} loading="lazy" alt="카페에서 노트북으로 작업 중인 호스트 옷깃" />
-          <figcaption><h2>호스트 옷깃</h2><p>이 모임웹을 직접 만들었어요</p></figcaption>
-        </figure>
       </section>
 
 
@@ -158,16 +154,6 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
         <dl className="info">
           {info.map(([k, v]) => <div key={k}><dt>{k}</dt><dd className={v.startsWith('[') ? 'gempty' : undefined}>{k !== '참가비' ? v : won(PRICE)}</dd></div>)}
         </dl>
-      </section>
-
-      <section className="fu">
-        <h2>이런 분에게 추천드려요</h2>
-        <ul className="checks">
-          <li>연말 회식과 친구모임만 있으신 분</li>
-          <li>회사-집-회사, 새로운 사람 만날 틈이 없던 분</li>
-          <li>어플은 불안하고 1:1 만남은 부담스러운 분</li>
-          <li>설렘도 좋지만, 대화가 통하는 사람이 궁금한 분</li>
-        </ul>
       </section>
 
       <section className="fu">
@@ -182,23 +168,31 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
       </section>
 
       <section className="fu">
+        <h2>이런 분에게 추천드려요</h2>
+        <ul className="checks">
+          <li>연말 회식과 친구모임만 있으신 분</li>
+          <li>회사-집-회사, 새로운 사람 만날 틈이 없던 분</li>
+          <li>어플은 불안하고 1:1 만남은 부담스러운 분</li>
+          <li>설렘도 좋지만, 대화가 통하는 사람이 궁금한 분</li>
+        </ul>
+      </section>
+
+      <section className="fu">
         <h2>이렇게 진행돼요</h2>
         <figure className="bleed">
           <img src="/gwanghwamun/table.jpg" width={900} height={720} loading="lazy" alt="카페 테이블에 네 사람이 둘러앉아 대화하는 모습" />
-          <figcaption><h2>4명이서, 25분씩<br />대화하고 자리를 바꿔요</h2></figcaption>
+          <figcaption><h2>25분씩<br />대화하고 자리를 바꿔요</h2></figcaption>
         </figure>
         <ol className="steps">
           <li><span className="n">1</span><h3>신청</h3><p>나이·직업·성함·성별·연락처·사진을 요청드려요.</p></li>
           <li><span className="n">2</span><h3>호스트 선정 · 입금</h3><p>호스트 확인 후 선정 문자를 전달드려요. 6시간 내로 입금해주시면 확정이에요.</p></li>
-          <li><span className="n">3</span><h3>사전채팅 (모임 2일 전)</h3><p>제가 만든 앱에서 간단한 설문을 마치면 끝.<br />매칭된 나만의 남·여사친과 미리 대화하고 서로의 이상형을 미리 파악해둬요.</p></li>
-          <li><span className="n">4</span><h3>모임 당일 대화 및 로테이션</h3><p>남·여사친과 한 팀이 되어 게임하고, 자리를 돌며 이야기해요.</p></li>
-          <li><span className="n">5</span><h3>최종 선택</h3><p>남·여사친 또는 다른 이성 2명 중 한 분을 골라요.<br />서로 골랐다면 결과를 문자로 알려드려요.</p></li>
-          <li><span className="n">6</span><h3>2차 (선택)</h3><p>2차 뒷풀이 자리는 6명 이상 참여하시면 예약해요.</p></li>
+          <li><span className="n">3</span><h3>사전익명채팅 (모임 D-2)</h3><p>매칭된 나만의 남·여사친과 미리 대화하고 서로의 이상형을 미리 파악해둬요.</p></li>
+          <li><span className="n">4</span><h3>모임 당일</h3><p>OT 및 파트너와 대화 10분 → 대화 25분 → 로테이션 진행 → 마지막 대화 후 선택 및 마무리 → 2차는 자유</p></li>
         </ol>
       </section>
 
       <section className="fu">
-        <h2>자주 묻는 질문</h2>
+        <details className="faq"><summary>자주 묻는 질문</summary>
         <details><summary>혼자 가도 어색하지 않나요?</summary><p>대부분 혼자 오세요. 사전채팅으로 내 남·여사친과 먼저 인사해요. 당일엔 호스트가 현장을 이끌어요.</p></details>
         <details><summary>신청하면 바로 확정인가요?</summary><p>아니요. 호스트가 확인한 뒤 당일 안에 문자로 알려드려요. 입금까지 끝나면 확정이에요.</p></details>
         <details><summary>환불은 어떻게 되나요?</summary><p>모임 7일 전(12/4)까지 100%, 5일 전(12/6)까지 50%, 4일 전(12/7)부터 환불 불가예요. 노쇼·당일 취소도 환불되지 않아요. 호스트 사정으로 취소되면 전액 환불해요.</p></details>
@@ -206,6 +200,7 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
         <details><summary>사전채팅이 뭐예요?</summary><p>모임 2일 전에 열리는 채팅방이에요. 랜덤으로 정해진 남사친·여사친과 이상형 이야기를 나누며 먼저 친해져요.</p></details>
         <details><summary>촬영하나요?</summary><p>콘텐츠를 남기기 위해 촬영하지만 얼굴은 전부 모자이크 합니다.</p></details>
         <details><summary>준비물은요?</summary><p>휴대폰과 간단히 먹을 수 있는 간식이면 돼요.</p></details>
+        </details>
       </section>
 
       <section className="fu" id="apply-form">
@@ -215,6 +210,11 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
           {priceLine}
           {closed ? <p className="closed">이번 모집은 마감됐어요. 다음 모임 소식은 {ig}에서 알려드릴게요.</p> : <ApplyForm />}
           <button className="gbtn" type="button" onClick={share}>친구에게 공유하기</button>
+          <p className="qn">유의사항</p>
+          <ul className="notes">
+            <li>광화문, 종각, 을지로 직장인만 참여 가능합니다 (명함 랜덤확인 예정)</li>
+            <li>입금계좌는 모임 수락 후 안내드려요. 참가비는 {won(PRICE)}이에요. 입금해주셔야 참가 신청됩니다.</li>
+          </ul>
         </div>
       </section>
 
