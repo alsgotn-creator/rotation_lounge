@@ -15,7 +15,7 @@ describe('gwApplyRow', () => {
     expect(gwApplyRow(f, 0)).toEqual({ job: '디자이너', ideal: '대화가 잘 통하는 사람', source: '인스타', mbti: 'ENFP', host_message: '잘 부탁드려요', traits: '차분함', exposure: '뒷모습·손만' });
   });
   test('appends traits and exposure to the host message before 0022', () => {
-    expect(gwApplyRow(f, 1)).toEqual({ job: '디자이너', ideal: '대화가 잘 통하는 사람', source: '인스타', mbti: 'ENFP', host_message: '잘 부탁드려요 · 성격: 차분함 · 촬영: 뒷모습·손만' });
+    expect(gwApplyRow(f, 1)).toEqual({ job: '디자이너', ideal: '대화가 잘 통하는 사람', source: '인스타', mbti: 'ENFP', host_message: '잘 부탁드려요 · 키: 차분함 · 촬영: 뒷모습·손만' });
   });
   test('appends mbti to job and the message to ideal before 0021', () => {
     expect(gwApplyRow({ ...f, traits: '', exposure: '' }, 2)).toEqual({ job: '디자이너 · MBTI: ENFP', ideal: '대화가 잘 통하는 사람 · 호스트에게: 잘 부탁드려요', source: '인스타' });
@@ -29,9 +29,9 @@ describe('gwApplyRow', () => {
 });
 
 describe('isClosed (KST deadline)', () => {
-  test('open until 12/10 10:00 KST, closed from then', () => {
-    expect(isClosed(Date.parse('2026-12-10T09:59:00+09:00'))).toBe(false);
-    expect(isClosed(Date.parse('2026-12-10T10:10:00+09:00'))).toBe(true);
+  test('open until 12/10 09:00 KST, closed from then', () => {
+    expect(isClosed(Date.parse('2026-12-10T08:59:00+09:00'))).toBe(false);
+    expect(isClosed(Date.parse('2026-12-10T09:10:00+09:00'))).toBe(true);
   });
 });
 

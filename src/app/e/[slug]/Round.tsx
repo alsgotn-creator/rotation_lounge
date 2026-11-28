@@ -77,7 +77,7 @@ export function Reveal({ p, fresh, kw }: { p: Profile; fresh: boolean; kw: strin
     <div className="rv-box">
       {fresh && <span className="rv-new">✦ 방금 공개</span>}
       <div className="rv-grid">
-        {[['나이', `${p.age}세`], ['직업', p.job], ['사는 곳', p.area], ['MBTI', p.mbti]].map(([k, v]) => <div key={k}><small>{k}</small><b>{v}</b></div>)}
+        {[['나이', `${p.age}세`], ['직업', p.job], ['사는 곳', p.area], ['MBTI', p.mbti]].filter(([, v]) => v).map(([k, v]) => <div key={k}><small>{k}</small><b>{v}</b></div>)}
       </div>
       {kw.length > 0 && <div className="lg-kw rv-kw">{kw.map((k) => <span key={k}>{k}</span>)}</div>}
       {p.similar !== null && <p className={`rv-sim${p.best ? ' best' : ''}`}>

@@ -137,7 +137,7 @@ export function TeamChat({ slug, team, reload, onBack, mini = false }: { slug: s
       </label>
 
       {info && <div className="tc-info">
-        <p className="tc-meta">{p.age}세 · {p.job} · {p.area} · {p.mbti}</p>
+        <p className="tc-meta">{[`${p.age}세`, p.job, p.area, p.mbti].filter(Boolean).join(' · ')}</p>
         <dl className="tm-dl">
           <div><dt>이상형</dt><dd>{p.ideal || '아직 안 적었어요'}</dd></div>
           <div><dt>매력</dt><dd>{p.charm || '아직 안 적었어요'}</dd></div>

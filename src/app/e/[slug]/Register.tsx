@@ -49,7 +49,7 @@ export default function Register({ slug, given, initial, onCancel, devStep, doub
   const isQ = page >= 0 && page < PAGES;
   const canNext = (() => {
     if (step === 0) return consent;
-    if (step === 1) return area.trim().length >= 1 && mbti.every(Boolean) && keywords.length >= 1 && (!double || (!!ideal.trim() && !!charm.trim()));
+    if (step === 1) return double ? !!ideal.trim() && !!charm.trim() : area.trim().length >= 1 && mbti.every(Boolean) && keywords.length >= 1;
     if (isQ) return answers.slice(page * PER, page * PER + PER).every((a) => a > 0);
     if (step === RESULT) return true;
     return step === CHAR;
@@ -95,7 +95,7 @@ export default function Register({ slug, given, initial, onCancel, devStep, doub
           </div>
           <p className="hint"><Icon name="info" />신청서에서 가져왔어요. 다시 쓰지 않아도 돼요</p>
           <button type="button" className={`agree${consent ? ' on' : ''}`} onClick={() => setConsent(!consent)} aria-pressed={consent} style={{ marginTop: 18 }}>
-            <span className="chk" /><span>개인정보 수집에 동의해요<small className="ds" style={{ display: 'block', fontSize: 12, marginTop: 4, fontWeight: 500 }}>사는 곳, MBTI, 키워드, 연애관 응답 · 행사 진행에만 써요 · 행사 하루 뒤 폐기해요</small></span>
+            <span className="chk" /><span>개인정보 수집에 동의해요<small className="ds" style={{ display: 'block', fontSize: 12, marginTop: 4, fontWeight: 500 }}>{double ? '이상형, 매력 포인트, 연애관 응답' : '사는 곳, MBTI, 키워드, 연애관 응답'} · 행사 진행에만 써요 · 행사 하루 뒤 폐기해요</small></span>
           </button>
         </>}
 
@@ -109,6 +109,7 @@ export default function Register({ slug, given, initial, onCancel, devStep, doub
               <div><small>나이</small><b>{given.age}세</b></div>
               <div><small>하는 일</small><b>{given.job}</b></div>
             </div>
+            {!double && <>
             <label className="fld"><span>사는 곳</span><input maxLength={20} placeholder="예: 성동구 (구나 동네 정도)" value={area} onChange={(e) => setArea(e.target.value)} /></label>
             <div className="fld"><span>MBTI</span><div className="mbti4">
               {MBTI_PAIRS.map(([a, ak, b, bk], i) => (
@@ -125,12 +126,14 @@ export default function Register({ slug, given, initial, onCancel, devStep, doub
             {kw.trim() && keywords.length < 2 && <button type="button" className="btn sub" style={{ height: 40, fontSize: 14, marginTop: 8 }} onClick={() => addKw(kw)}>‘{kw.trim()}’ 추가</button>}
             {keywords.length > 0 && <div className="kw">{keywords.map((k) => <span key={k}>{k}<button type="button" aria-label={`${k} 지우기`} onClick={() => setKeywords(keywords.filter((x) => x !== k))}><Icon name="x" /></button></span>)}</div>}
             {keywords.length < 2 && <div className="chips">{KW_EX.filter((k) => !keywords.includes(k)).map((k) => <button type="button" key={k} onClick={() => addKw(k)}>{k}</button>)}</div>}
+            </>}
           </div>
           {double && <>
-            <label className="fld"><span>내 이상형 · 파트너에게만 보여요</span><textarea maxLength={IDEAL_MAX} rows={2} placeholder="예: 웃음이 많고 대화가 잘 통하는 사람" value={ideal} onChange={(e) => setIdeal(e.target.value)} /></label>
-            <label className="fld"><span>나의 매력 포인트 · 파트너에게만 보여요</span><textarea maxLength={IDEAL_MAX} rows={2} placeholder="예: 리액션 장인, 맛집 지도 보유" value={charm} onChange={(e) => setCharm(e.target.value)} /></label>
+            <p style={{ margin: '4px 0 0', fontSize: 17, fontWeight: 800, color: 'var(--acc)' }}>아래 두 가지는 파트너에게만 보여요</p>
+            <label className="fld"><span>내 이상형</span><textarea maxLength={IDEAL_MAX} rows={2} placeholder="예: 웃음이 많고 대화가 잘 통하는 사람" value={ideal} onChange={(e) => setIdeal(e.target.value)} /></label>
+            <label className="fld"><span>나의 매력 포인트</span><textarea maxLength={IDEAL_MAX} rows={2} placeholder="예: 리액션 장인, 맛집 지도 보유" value={charm} onChange={(e) => setCharm(e.target.value)} /></label>
           </>}
-          <div className="safe"><Icon name="lock" /><div>직업·사는 곳·MBTI는 <b>대화 5분 뒤</b>, 같은 테이블 상대에게만 보여요.{double && ' 파트너에게는 미리 보여요.'}</div></div>
+          {!double && <div className="safe"><Icon name="lock" /><div>직업·사는 곳·MBTI는 <b>대화 5분 뒤</b>, 같은 테이블 상대에게만 보여요.</div></div>}
         </>}
 
         {isQ && <>

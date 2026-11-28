@@ -24,10 +24,12 @@ export type RegistrationInput = {
 export function registrationError(r: RegistrationInput, double = false): string | null {
   // 바깥(API)에서 들어온 JSON은 모양을 믿을 수 없다: 문자열 아닌 값에 .trim()을 부르면 500이 난다
   if (!r || typeof r.area !== 'string' || typeof r.mbti !== 'string' || !Array.isArray(r.keywords) || r.keywords.some((k) => typeof k !== 'string') || (r.prop != null && typeof r.prop !== 'string')) return '입력을 다시 확인해주세요.';
-  if (!r.area.trim() || r.area.trim().length > 20) return '사는 곳을 적어주세요.';
-  if (!/^[EI][NS][FT][JP]$/.test(r.mbti.toUpperCase())) return 'MBTI를 골라주세요.';
-  const kw = r.keywords.map((k) => k.trim()).filter(Boolean);
-  if (kw.length < 1 || kw.length > 2 || kw.some((k) => k.length > 15)) return '키워드는 1~2개, 15자 이내로 적어주세요.';
+  if (!double) { // 더블 라운지(광화문)는 사는 곳·MBTI·키워드를 받지 않는다 (이상형·매력 포인트만)
+    if (!r.area.trim() || r.area.trim().length > 20) return '사는 곳을 적어주세요.';
+    if (!/^[EI][NS][FT][JP]$/.test(r.mbti.toUpperCase())) return 'MBTI를 골라주세요.';
+    const kw = r.keywords.map((k) => k.trim()).filter(Boolean);
+    if (kw.length < 1 || kw.length > 2 || kw.some((k) => k.length > 15)) return '키워드는 1~2개, 15자 이내로 적어주세요.';
+  }
   if (!Array.isArray(r.answers) || r.answers.length !== 15 || r.answers.some((a) => !Number.isInteger(a) || a < 1 || a > 5)) return '질문 15개에 모두 답해주세요.';
   if (!SHAPES.includes(r.shape as Shape)) return '캐릭터를 골라주세요.';
   const acc = (r.prop ?? '').split(',').filter(Boolean);

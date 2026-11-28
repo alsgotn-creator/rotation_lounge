@@ -26,7 +26,9 @@ export async function findInvited(eventId: string, token: string | undefined) {
     // 전화번호 입장 쿠키(서명된 신청 id)든, 호스트가 보낸 입장 링크든, 신청 내역 링크(상태 토큰)든 확정된 본인이면 들어온다
     appId ? q.eq('id', appId).maybeSingle() : q.or(`invite_token_hash.eq.${h},status_token_hash.eq.${h}`).maybeSingle(),
   ]);
-  return locked ? null : (data as Invited | null);
+  // 마이그레이션 전에는 신청서가 job 칸 뒤에 ' · MBTI: …' 처럼 덧붙여 저장한다: 앞의 직업만 쓴다
+  const me = data as Invited | null;
+  return locked || !me ? null : { ...me, job: me.job.split(' · ')[0] };
 }
 
 /** 쿠키로 지금 들어온 참가자(신청자) 찾기 */
