@@ -146,7 +146,7 @@ export default function Lounge({ slug, initial, when, loveType, onEdit, double =
   return (
     <main className="lounge">
       <div className="lg-top">
-        <span />
+        {double ? <span /> : <a href="/" className="lg-home"><Icon name="back" />홈</a>} {/* 광화문(더블)은 별개 페이지처럼: 홈 없음 */}
         {before && <button className="lnk" style={{ margin: 0 }} onClick={onEdit}>내 소개 수정</button>}
       </div>
       <header className="lg-head">

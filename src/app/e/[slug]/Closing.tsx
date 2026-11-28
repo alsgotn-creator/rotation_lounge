@@ -58,9 +58,9 @@ function FeedbackBox({ slug }: { slug: string }) {
 }
 
 /** 나가기: 창을 닫는다. 브라우저가 닫기를 막으면(문자·카톡 링크로 연 탭) 첫 화면으로 보내고 기록을 남기지 않는다 */
-const leave = () => {
+const leave = (double: boolean) => {
   window.close();
-  setTimeout(() => location.replace('/enter'), 150);
+  setTimeout(() => location.replace(double ? '/enter' : '/'), 150);
 };
 
 /** 마무리 신청(뒷풀이 · 모임 한 번 더 · 1:1 로테이션 · 나는솔로 토론회): 누르면 신청, 한 번 더 누르면 취소 */
@@ -119,7 +119,7 @@ function Offers({ s }: { s: ReturnType<typeof useSignups> }) {
   );
 }
 
-export default function Closing({ view, me, slug }: { view: PlayView; me: PublicCard | null; slug: string }) {
+export default function Closing({ view, me, slug, double = false }: { view: PlayView; me: PublicCard | null; slug: string; double?: boolean }) {
   const signups = useSignups(slug);
   const [thanks, setThanks] = useState(false); // 후기나 뒷풀이 신청을 하면 캐릭터가 인사하며 마무리
   const bye = () => { setThanks(true); setTimeout(() => document.getElementById('cls-bye')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); };
@@ -147,7 +147,7 @@ export default function Closing({ view, me, slug }: { view: PlayView; me: Public
       {/* 리뷰 → 신청 버튼 3개 */}
       <Offers s={signups} />
 
-      <button type="button" className="btn sub cls-leave" onClick={leave}>나가기</button>
+      <button type="button" className="btn sub cls-leave" onClick={() => leave(double)}>나가기</button>
     </main>
   );
 }

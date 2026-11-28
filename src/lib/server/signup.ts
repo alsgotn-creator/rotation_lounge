@@ -32,7 +32,7 @@ async function openEvents() {
 export async function listSessions(): Promise<Session[]> {
   // 키가 없으면 로컬에서만 예시 일정을 보여주고, 배포 사이트에서는 빈 목록 (가짜 일정에 신청하지 않게)
   if (!hasDb()) return process.env.NODE_ENV === 'production' ? [] : SAMPLE_EVENTS.map((e) => toSession(e, []));
-  const events = await openEvents();
+  const events = (await openEvents()).filter((e) => !isGwanghwamun(e)); // 광화문 모임은 자기 랜딩(/gwanghwamun)에서만 받는다
   const apps = await seatRows(events.map((e) => e.id));
   return events.map((e) => toSession(e, apps.filter((a) => a.event_id === e.id)));
 }

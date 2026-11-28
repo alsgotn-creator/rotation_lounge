@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   const p = formatPhone(String(phone ?? '').slice(0, 20));
   if (!isPhone(p)) return fail('휴대폰 번호를 확인해주세요.');
   const { data } = await db().from('applications').select('id,events(id,slug,starts_at,venue)').eq('phone', p).eq('status', 'confirmed');
-  const rows = (data ?? []).map((r) => ({ id: r.id as string, ev: r.events as unknown as { id: string; slug: string; starts_at: string; venue: string } })).filter((r) => r.ev && (!gw || isGwanghwamun(r.ev)));
+  const rows = (data ?? []).map((r) => ({ id: r.id as string, ev: r.events as unknown as { id: string; slug: string; starts_at: string; venue: string } })).filter((r) => r.ev && (gw === isGwanghwamun(r.ev))); // 광화문 모임은 /enter, 그 밖의 모임은 첫 화면: 서로 섞이지 않는다
   // 시연 번호: 이 번호로 확정된 실제 자리(테스트용)가 있으면 그 자리로, 없으면 시연 모임(demo-)으로
   if (!rows.length && p === DEMO_PHONE) return gw ? fail('더미 게스트(010 0000 0000)로 광화문 모임에 신청하고 승인해 두세요.', 404) : enterDemo();
   if (!rows.length) return fail('승인된 신청을 찾지 못했어요. 신청할 때 쓴 번호인지 확인해주세요.', 404);

@@ -6,7 +6,7 @@ import { db } from '../../../lib/server/supabase';
 import { hasDb } from '../../../lib/server/supabase';
 import { loungeView } from '../../../lib/server/lounge';
 import { invitedFromCookie, isLocked, participantOf } from '../../../lib/server/invite';
-import { toSession } from '../../../lib/signup/rules';
+import { isGwanghwamun, toSession } from '../../../lib/signup/rules';
 import { BUSINESS } from '../../../lib/signup/data';
 import type { Shape } from '../../../lib/domain/register';
 import Entry from './Entry';
@@ -22,6 +22,7 @@ export default async function Lounge({ params, searchParams }: { params: Promise
   const devStep = process.env.NODE_ENV === 'development' && step ? Number(step) : undefined; // 개발 중 화면 확인용
   const event = await getEvent({ slug });
   if (!event) notFound();
+  const gw = isGwanghwamun(event); // 광화문 모임은 기존 라운지 첫 화면과 별개
   const me = await invitedFromCookie(event.id);
 
   if (!me && (await isLocked(event.id))) return (
@@ -29,6 +30,7 @@ export default async function Lounge({ params, searchParams }: { params: Promise
       <div className="big" style={{ background: 'var(--surf2)', boxShadow: 'none' }}><span style={{ color: 'var(--acc)' }}><Icon name="lock" /></span></div>
       <h2 className="q">끝난 모임이에요</h2>
       <p className="ds">함께해주셔서 고마웠어요.<br />다음 모임에서 또 만나요!</p>
+      {!gw && <a className="btn" href="/" style={{ marginTop: 28, maxWidth: 280, textDecoration: 'none' }}>첫 화면으로</a>}
       <p className="preview" style={{ marginTop: 16 }}>문의 {BUSINESS.email}</p>
     </main>
   );
@@ -37,8 +39,8 @@ export default async function Lounge({ params, searchParams }: { params: Promise
     <main className="fin">
       <div className="big" style={{ background: 'var(--surf2)', boxShadow: 'none' }}><span style={{ color: 'var(--acc)' }}><Icon name="lock" /></span></div>
       <h2 className="q">입장 링크가 필요해요</h2>
-      <p className="ds">{bad ? '링크가 맞지 않거나, 신청이 취소됐거나, 새 링크로 바뀌었어요.' : '이 라운지는 참가가 확정된 분만 들어올 수 있어요.'}<br /><a href="/enter"><b>입장 페이지</b></a>에서 신청할 때 쓴 휴대폰 번호를 넣어주세요.</p>
-      <a className="btn" href="/enter" style={{ marginTop: 28, maxWidth: 280, textDecoration: 'none' }}>번호로 입장하기</a>
+      <p className="ds">{bad ? '링크가 맞지 않거나, 신청이 취소됐거나, 새 링크로 바뀌었어요.' : '이 라운지는 참가가 확정된 분만 들어올 수 있어요.'}<br />{gw ? <a href="/enter"><b>입장 페이지</b></a> : <>첫 화면의 <a href="/"><b>라운지 입장</b></a></>}에서 신청할 때 쓴 휴대폰 번호를 넣어주세요.</p>
+      <a className="btn" href={gw ? '/enter' : '/'} style={{ marginTop: 28, maxWidth: 280, textDecoration: 'none' }}>{gw ? '번호로 입장하기' : '첫 화면으로'}</a>
       <p className="preview" style={{ marginTop: 16 }}>문의 {BUSINESS.email}</p>
     </main>
   );

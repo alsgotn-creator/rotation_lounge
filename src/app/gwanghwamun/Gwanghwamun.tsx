@@ -113,7 +113,7 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
             </g>
           </svg>
         </div>
-        <p className="desc">매일 지나치던 광화문,<br />오늘은 옷깃이 스쳐보면 어떨까요?<br />금요일 저녁 광화문 직장인만 모이는 연말 모임<br />간식 하나, 설렘 하나 들고 오세요</p>
+        <p className="desc">매일 스쳐 지나간 광화문 직장인들,<br />오늘은 옷깃이 스쳐보면 어떨까요?<br />금요일 저녁 광화문 직장인만 모이는 연말 모임<br />간식 하나, 설렘 하나 들고 오세요</p>
         <ul className="tags"><li>직장인 인증</li><li>앱으로 진행</li><li>포틀럭 모임</li></ul>
       </section>
 

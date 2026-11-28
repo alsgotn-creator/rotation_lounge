@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { Icon } from '../../../components/Icon';
 import { findByStatusToken } from '../../../lib/server/signup';
 import { hasDb } from '../../../lib/server/supabase';
-import { toSession } from '../../../lib/signup/rules';
+import { isGwanghwamun, toSession } from '../../../lib/signup/rules';
 import { ACCOUNT, BUSINESS, won } from '../../../lib/signup/data';
 import StatusActions from './StatusActions';
 import AutoRefresh from './AutoRefresh';
@@ -35,7 +35,7 @@ export default async function Status({ params }: { params: Promise<{ token: stri
 
   return (
     <main>
-      <div className="nb"><Link className="bk" aria-label="뒤로" href="/gwanghwamun"><Icon name="back" /></Link><div className="tt">신청 내역</div></div>
+      <div className="nb"><Link className="bk" aria-label="뒤로" href={isGwanghwamun(event) ? '/gwanghwamun' : '/'}><Icon name="back" /></Link><div className="tt">신청 내역</div></div>
       <div className="bd" style={{ paddingTop: 14 }}>
         <span className="badge">{head.badge}</span>
         <h2 className="q" style={{ marginTop: 12 }}>{head.title}</h2>
