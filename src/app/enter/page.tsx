@@ -7,6 +7,7 @@ export const metadata: Metadata = { title: '입장하기 · 광화문연가', ro
 export default function Enter() {
   return (
     <main className="lp" style={{ minHeight: '100svh', background: 'linear-gradient(rgba(10,12,24,.55),rgba(10,12,24,.8)),url(/gwanghwamun/enter-bg.png) center/cover' }}>
+      <style>{'.lp:before{display:none}'}</style>
       <section style={{ position: 'relative', zIndex: 1, maxWidth: 440, margin: '0 auto', padding: '72px 24px 48px', textAlign: 'center' }}>
         <span className="lp-eyebrow" style={{ position: 'static', color: '#F4B968' }}>광화문연가 · ROTATION LOUNGE</span>
         <h1 style={{ margin: '14px 0 10px', fontSize: 28, fontWeight: 900, letterSpacing: '-.03em', color: '#fff' }}>승인되었어요 🎉</h1>
