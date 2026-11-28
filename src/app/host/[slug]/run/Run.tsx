@@ -159,8 +159,8 @@ export default function Run({ slug, when }: { slug: string; when: string }) {
         <div className="addf" style={{ paddingTop: 12 }}>
           <div className="kv" style={{ borderTop: 0 }}><span>라운드 시간</span>
             <div className="chips" style={{ margin: 0 }}>
-              {(double ? [15, 20] : [12, 15]).map((m) => <button key={m} style={ev.round_duration_sec === m * 60 ? { background: 'var(--accbg)', color: 'var(--acc)' } : undefined} onClick={() => send({ type: 'settings', roundDurationSec: m * 60 })}>{m}분</button>)}
-              <input aria-label="직접 입력(분)" inputMode="numeric" placeholder={![720, 900, 1200].includes(ev.round_duration_sec) ? String(ev.round_duration_sec / 60) : '직접'} value={custom} onChange={(e) => setCustom(e.target.value.replace(/\D/g, ''))}
+              {(double ? [15, 20, 22] : [12, 15]).map((m) => <button key={m} style={ev.round_duration_sec === m * 60 ? { background: 'var(--accbg)', color: 'var(--acc)' } : undefined} onClick={() => send({ type: 'settings', roundDurationSec: m * 60 })}>{m}분</button>)}
+              <input aria-label="직접 입력(분)" inputMode="numeric" placeholder={![720, 900, 1200, 1320].includes(ev.round_duration_sec) ? String(ev.round_duration_sec / 60) : '직접'} value={custom} onChange={(e) => setCustom(e.target.value.replace(/\D/g, ''))}
                 onBlur={() => { if (custom) send({ type: 'settings', roundDurationSec: Number(custom) * 60 }); setCustom(''); }} className="mini-in" />
             </div></div>
           {!double && <><div className="kv"><span>최종 선택 인원</span>
