@@ -44,17 +44,15 @@ export default function Worldcup({ slug, gender }: { slug: string; gender: 'f' |
     if (!j.ok) return setErr(j.message ?? '다시 시도해주세요.');
     router.refresh(); window.scrollTo(0, 0);
   };
-  const again = () => { setRound(shuffle(pool)); setNext([]); setI(0); setOut([]); setWinner(null); };
 
   if (winner) return (
     <main className="wc">
       <p className="eb">이상형 월드컵 · 우승</p>
       <h2 className="q">이 분이 내 이상형이에요</h2>
       <figure className="wc-win"><img src={wcImg(winner.id)} alt="" /><figcaption>{winner.line}</figcaption></figure>
-      <p className="ds">사전채팅이 열리면 파트너에게 이 결과가 보여요. 서로의 이상형 이야기를 나눠보세요.</p>
+      <p className="ds">AI로 생성된 내 이상형이에요. 사전채팅이 열리면 서로의 이상형에 대해 이야기를 나눠보세요.<br />서로의 이상형에 가까운 사람을 추천해주는 마니또 역할을 하게 돼요.</p>
       {err && <p className="err" role="alert">{err}</p>}
-      <button className="btn" disabled={busy} onClick={save}>{busy ? '저장하는 중…' : '저장하고 라운지로'}</button>
-      <button type="button" className="lnk" onClick={again} disabled={busy}>처음부터 다시 하기</button>
+      <button className="btn" disabled={busy} onClick={save}>{busy ? '저장하는 중…' : '저장하고 대기실로'}</button>
     </main>
   );
 
