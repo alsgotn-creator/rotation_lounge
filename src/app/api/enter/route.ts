@@ -4,6 +4,7 @@ import { signApp } from '../../../lib/server/auth';
 import { inviteCookie, isLocked } from '../../../lib/server/invite';
 import { formatPhone, isPhone } from '../../../lib/signup/validate';
 import { DEMO_PHONE } from '../../../lib/domain/demo';
+import { isGwanghwamun } from '../../../lib/signup/rules';
 
 const fail = (message: string, status = 400) => NextResponse.json({ ok: false, message }, { status });
 
@@ -11,18 +12,21 @@ const fail = (message: string, status = 400) => NextResponse.json({ ok: false, m
 // shortcut: 번호만 알면 들어올 수 있다. 그래서 모임이 끝나면 호스트가 '닫기'로 막는다.
 export async function POST(req: Request) {
   if (!hasDb()) return fail('지금은 입장할 수 없어요.', 503);
-  const { phone } = await req.json().catch(() => ({ phone: '' }));
+  const { phone, scope } = await req.json().catch(() => ({ phone: '', scope: '' }));
+  const gw = scope === 'gw'; // /enter 링크: 광화문 모임 전용
   const p = formatPhone(String(phone ?? '').slice(0, 20));
   if (!isPhone(p)) return fail('휴대폰 번호를 확인해주세요.');
-  const { data } = await db().from('applications').select('id,events(id,slug,starts_at)').eq('phone', p).eq('status', 'confirmed');
-  const rows = (data ?? []).map((r) => ({ id: r.id as string, ev: r.events as unknown as { id: string; slug: string; starts_at: string } })).filter((r) => r.ev);
+  const { data } = await db().from('applications').select('id,events(id,slug,starts_at,venue)').eq('phone', p).eq('status', 'confirmed');
+  const rows = (data ?? []).map((r) => ({ id: r.id as string, ev: r.events as unknown as { id: string; slug: string; starts_at: string; venue: string } })).filter((r) => r.ev && (!gw || isGwanghwamun(r.ev)));
   // 시연 번호: 이 번호로 확정된 실제 자리(테스트용)가 있으면 그 자리로, 없으면 시연 모임(demo-)으로
-  if (!rows.length && p === DEMO_PHONE) return enterDemo();
+  if (!rows.length && p === DEMO_PHONE) return gw ? fail('더미 게스트(010 0000 0000)로 광화문 모임에 신청하고 승인해 두세요.', 404) : enterDemo();
   if (!rows.length) return fail('승인된 신청을 찾지 못했어요. 신청할 때 쓴 번호인지 확인해주세요.', 404);
   // 여러 번 참가했다면 아직 안 끝난(시작 12시간 전 이후) 가장 가까운 행사, 없으면 가장 최근 행사
   const since = Date.now() - 12 * 3600e3, t = (r: (typeof rows)[number]) => new Date(r.ev.starts_at).getTime();
   const pick = rows.filter((r) => t(r) >= since).sort((a, b) => t(a) - t(b))[0] ?? rows.sort((a, b) => t(b) - t(a))[0];
   if (await isLocked(pick.ev.id)) return fail('끝난 모임이에요. 다음 모임에서 만나요!', 403);
+  // 광화문 더미 게스트: 들어올 때마다 등록 정보를 지워서 질문지(사전 등록)부터 다시 한다. 신청서의 이름·성별·나이는 그대로 쓴다
+  if (gw && p === DEMO_PHONE) { const { error } = await db().from('participants').delete().eq('application_id', pick.id); if (error) return fail('다시 시도해주세요.', 500); }
   return entered(pick.ev, pick.id);
 }
 
