@@ -25,7 +25,7 @@ export type GwForm = { job: string; ideal: string; mbti: string; message: string
 export function gwApplyRow(f: GwForm, level: 0 | 1 | 2 | 3 | 4) {
   const { job, ideal, mbti, source, traits, exposure } = f;
   if (level === 0) return { job, ideal, source, mbti, host_message: f.message, traits, exposure };
-  const message = [f.message, traits && `성격: ${traits}`, exposure && `촬영: ${exposure}`].filter(Boolean).join(' · ');
+  const message = [f.message, traits && `키: ${traits}`, exposure && `촬영: ${exposure}`].filter(Boolean).join(' · ');
   if (level === 1) return { job, ideal, source, mbti, host_message: message };
   const jobM = mbti ? `${job} · MBTI: ${mbti}` : job;
   const idealM = message ? `${ideal} · 호스트에게: ${message}` : ideal;

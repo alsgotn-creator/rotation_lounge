@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import ApplyForm from './ApplyForm';
-import { isClosed, PRICE, won } from './config';
+import { APPLY_END, isClosed, PRICE, won } from './config';
 
 const IG = 'pov.love.archive';
 type Props = { startsAt: string | null; day: string; time: string; info: [string, string][]; serverNow: number };
@@ -27,12 +27,11 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
     : <p className="gprice">참가비 <b>{won(PRICE)}</b></p>;
 
   useEffect(() => {
-    if (!startsAt) return;
-    const at = new Date(startsAt).getTime();
+    const at = Date.parse(APPLY_END);                       // 모임 시작이 아니라 신청 마감까지 센다
     const tick = () => { const v = left(at); setCount(v); if (!v) clearInterval(t); };
     const t = setInterval(tick, 1000); tick();
     return () => clearInterval(t);
-  }, [startsAt]);
+  }, []);
 
   useEffect(() => {
     const el = root.current!;
@@ -114,15 +113,14 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
             </g>
           </svg>
         </div>
-        <p className="desc">광화문·을지로 직장인만 모이는 로테이션 소셜링. 모임 전에 파트너와 먼저 인사하고, 당일엔 게임하며 자연스럽게 가까워져요.</p>
+        <p className="desc">광화문·을지로 직장인만 모이는 로테이션 소셜링. 모임 전에 랜덤으로 정해진 남사친·여사친과 먼저 인사하고, 당일엔 게임하며 자연스럽게 가까워져요.</p>
         <ul className="tags"><li>혼자 와도 OK</li><li>신분확인 철저</li><li>포틀럭 모임</li></ul>
-        {priceLine}
       </section>
 
       <section className="when">
         {startsAt ? <>
           <p className="gdate">{day}<em>{time}</em></p>
-          <p className="lbl">{count === null ? '모임이 시작됐어요' : '모임까지 남은 시간'}</p>
+          <p className="lbl">{count === null ? '신청이 마감됐어요' : '신청 마감까지 남은 시간'}</p>
           <div className="count" aria-hidden="true">
             {['일', '시간', '분', '초'].map((u, i) => <div key={u}><b>{count ? String(count[i]).padStart(2, '0') : '--'}</b><span>{u}</span></div>)}
           </div>
@@ -142,7 +140,7 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
           <p>안녕하세요, 광화문연가에 관심 가져주셔서 감사해요.<br />저도 광화문 근처 회사에 다니는 직장인이에요.</p>
           <p>연말이 다가오던 어느 날, 옆자리 대리님이 이런 고민을 털어놓으셨어요.
             <q>새로운 사람 한 번 만나려면 5~6만 원씩 깨지고, 호흡도 너무 길어서 힘들어요 ㅠㅠ</q>
-            그래서 “광화문 주변 직장인들만 모아서 모임을 열어보면 어때요?” 하고 여쭤봤더니 “좋은 아이디어인데요?” 하시더라고요. <span className="aside">(급하셔서 다 좋다고 하신 것 같긴 해요)</span></p>
+            그래서 “광화문 주변 직장인들만 모아서 모임 열면 재밌을 거 같지 않아요? 훈남훈녀 진짜 많던데” 하고 여쭤봤더니 “좋은 아이디어인데요?” 하시더라고요. <span className="aside">(급하셔서 다 좋다고 하신 것 같긴 해요)</span></p>
           <p>사실 제 부캐는 로테이션 소셜링 호스트예요. 사람과 사람을 잇는 걸 좋아하고, 바이브코딩으로 이 모임웹까지 직접 만든 디자이너이기도 하고요. 이번 모임도 이 모임웹으로 진행돼요.</p>
           <p>대리님과 같은 고민을 하는 분이 분명 더 계실 거예요. 아직 연말 계획이 없다면 용기 내서 신청해 보세요. 나머지는 제가 다 준비할게요. 좋은 분들만 모시고 싶어서, 신청서는 제가 한 분 한 분 직접 보고 수락할게요.</p>
           <p>궁금한 건 언제든 {ig}로 DM 주세요.<br />감기 조심하시고, 한 해 마무리 잘 하시길 바라요 :)</p>
@@ -165,7 +163,7 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
       <section className="fu">
         <h2>이런 분에게 추천드려요</h2>
         <ul className="checks">
-          <li>송년회는 4개, 크리스마스 약속은 0개인 분</li>
+          <li>연말 회식과 친구모임만 있으신 분</li>
           <li>회사-집-회사, 새로운 사람 만날 틈이 없던 분</li>
           <li>어플은 불안하고 1:1 만남은 부담스러운 분</li>
           <li>설렘도 좋지만, 대화가 통하는 사람이 궁금한 분</li>
@@ -175,11 +173,11 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
       <section className="fu">
         <h2>이런 분들을 모셔요</h2>
         <ul className="checks">
-          <li>나이, 직업, 사진 1장이 필요해요</li>
+          <li>나이, 직업, 사진 1장이 꼭 필요해요</li>
           <li>혼자 와도, 친구와 와도 OK</li>
           <li>피하고 싶은 회사 동료를 알려주시면 필터링해드려요</li>
-          <li>제출한 사진, 정보는 모임 후 폐기돼요</li>
-          <li>음료와 간식이 무제한이에요 (와인, 제로콜라, 생수 제공)</li>
+          <li>제출한 사진, 정보는 모임 후 7일 이내에 폐기돼요</li>
+          <li>음료는 무제한이지만 1만원 내외 음식 1인분만 부탁드려요<br />(맥주, 제로콜라, 생수 제공 · 배달 가능)</li>
         </ul>
       </section>
 
@@ -190,44 +188,43 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
           <figcaption><h2>4명이서, 25분씩<br />대화하고 자리를 바꿔요</h2></figcaption>
         </figure>
         <ol className="steps">
-          <li><span className="n">1</span><h3>간단한 신청서</h3><p>나이·직군·성격 키워드와 연락처, 사진을 적어요. 회사명은 묻지 않아요.</p></li>
-          <li><span className="n">2</span><h3>선정과 입금</h3><p>호스트가 확인하고 당일 안에 문자로 알려드려요. 안내된 기한 안에 입금하면 확정이에요.</p></li>
-          <li><span className="n">3</span><h3>웹앱 프로필 작성</h3><p>연애 가치관과 간단한 소개를 적어요.</p></li>
-          <li><span className="n">4</span><h3>사전채팅 오픈(모임 2일 전)</h3><p>파트너와 서로의 이상형을 묻고 어색함을 풀어요.</p></li>
-          <li><span className="n">5</span><h3>모임 당일</h3><p>파트너와 한 팀이 되어 게임하고, 자리를 돌며 이야기해요.</p></li>
-          <li><span className="n">6</span><h3>최종 선택</h3><p>파트너 또는 다른 이성 2명 중 한 분을 골라요.<br />파트너를 고르면 커피 지원금이 나가요.<br />2차 뒷풀이 자리는 안내해 드려요.</p></li>
+          <li><span className="n">1</span><h3>신청</h3><p>나이·직업·성함·성별·연락처·사진을 요청드려요.</p></li>
+          <li><span className="n">2</span><h3>호스트 선정 · 입금</h3><p>호스트 확인 후 선정 문자를 전달드려요. 6시간 내로 입금해주시면 확정이에요.</p></li>
+          <li><span className="n">3</span><h3>사전채팅 (모임 2일 전)</h3><p>제가 만든 앱에서 간단한 설문을 마치면 끝.<br />매칭된 나만의 남·여사친과 미리 대화하고 서로의 이상형을 미리 파악해둬요.</p></li>
+          <li><span className="n">4</span><h3>모임 당일 대화 및 로테이션</h3><p>남·여사친과 한 팀이 되어 게임하고, 자리를 돌며 이야기해요.</p></li>
+          <li><span className="n">5</span><h3>최종 선택</h3><p>남·여사친 또는 다른 이성 2명 중 한 분을 골라요.<br />서로 골랐다면 결과를 문자로 알려드려요.</p></li>
+          <li><span className="n">6</span><h3>2차 (선택)</h3><p>2차 뒷풀이 자리는 6명 이상 참여하시면 예약해요.</p></li>
         </ol>
       </section>
 
       <section className="fu">
         <h2>자주 묻는 질문</h2>
-        <details><summary>혼자 가도 어색하지 않나요?</summary><p>대부분 혼자 오세요. 사전채팅으로 파트너와 먼저 인사하고, 호스트가 현장을 이끌어요.</p></details>
+        <details><summary>혼자 가도 어색하지 않나요?</summary><p>대부분 혼자 오세요. 사전채팅으로 내 남·여사친과 먼저 인사해요. 당일엔 호스트가 현장을 이끌어요.</p></details>
         <details><summary>신청하면 바로 확정인가요?</summary><p>아니요. 호스트가 확인한 뒤 당일 안에 문자로 알려드려요. 입금까지 끝나면 확정이에요.</p></details>
         <details><summary>환불은 어떻게 되나요?</summary><p>모임 7일 전(12/4)까지 100%, 5일 전(12/6)까지 50%, 4일 전(12/7)부터 환불 불가예요. 노쇼·당일 취소도 환불되지 않아요. 호스트 사정으로 취소되면 전액 환불해요.</p></details>
-        <details><summary>인원이 부족하면요?</summary><p>최소 인원이 모이지 않아 취소되면 참가비는 전액 환불해요.</p></details>
-        <details><summary>사전채팅이 뭐예요?</summary><p>모임 2일 전에 열리는 채팅방이에요. 파트너와 이상형 이야기를 나누며 먼저 친해져요.</p></details>
-        <details><summary>촬영하나요?</summary><p>현장 콘텐츠 촬영이 있어요. 신청서에서 얼굴 노출 범위를 고를 수 있고, 어느 쪽이어도 선정에는 영향이 없어요.</p></details>
-        <details><summary>뭘 준비해야 해요?</summary><p>휴대폰이면 충분해요.</p></details>
+        <details><summary>몇 명이 모이나요?</summary><p>최소 8 : 8로 열고, 최대 10 : 10까지 받아요. 최소 인원이 모이지 않아 취소되면 참가비는 전액 환불해요.</p></details>
+        <details><summary>사전채팅이 뭐예요?</summary><p>모임 2일 전에 열리는 채팅방이에요. 랜덤으로 정해진 남사친·여사친과 이상형 이야기를 나누며 먼저 친해져요.</p></details>
+        <details><summary>촬영하나요?</summary><p>콘텐츠를 남기기 위해 촬영하지만 얼굴은 전부 모자이크 합니다.</p></details>
+        <details><summary>준비물은요?</summary><p>휴대폰과 간단히 먹을 수 있는 간식이면 돼요.</p></details>
       </section>
 
       <section className="fu" id="apply-form">
         <div className="end">
           <h2>광화문 직장인들을 위한<br />올해 마지막 연말모임(선착순)</h2>
-          <p className="due">12/10(목) 오전 10시 신청 마감 · 최대 20명</p>
+          <p className="due">12/10(목) 오전 9시 신청 마감 · 최소 8 : 8 ~ 최대 10 : 10</p>
           {priceLine}
           {closed ? <p className="closed">이번 모집은 마감됐어요. 다음 모임 소식은 {ig}에서 알려드릴게요.</p> : <ApplyForm />}
+          <button className="gbtn" type="button" onClick={share}>친구에게 공유하기</button>
         </div>
       </section>
 
       <footer>
         <p>Hosted by 옷깃 · {ig}</p>
-        <p className="film">현장은 콘텐츠 촬영이 있어요. 노출 범위는 신청서에서 고를 수 있어요.</p>
-        <button className="gbtn" type="button" onClick={share}>친구에게 링크 보내기</button>
       </footer>
 
       <div className={`sticky${sticky ? ' on' : ''}`}>{closed
         ? <span className="gbtn p" aria-disabled="true">이번 모집은 마감됐어요</span>
-        : <a className="gbtn p" href="#apply-form" tabIndex={sticky ? 0 : -1}>신청하기 · {won(PRICE)}</a>}</div>
+        : <a className="gbtn p" href="#apply-form" tabIndex={sticky ? 0 : -1}>신청하기 · 12/10 오전 9시 마감</a>}</div>
       <div className={`gtoast${toast ? ' on' : ''}`} role="status" aria-live="polite">{toast}</div>
     </div>
   );

@@ -4,7 +4,7 @@ import { hash, newToken } from '../../../../lib/server/auth';
 import { nextGwanghwamun } from '../../../../lib/server/signup';
 import { APPLY_END } from '../../../gwanghwamun/config';
 import { birthError, formatPhone, isName, isPhone } from '../../../../lib/signup/validate';
-import { birthFromKoreanAge, EXPOSURE, gwApplyRow, gwSource, parseMbti, parseTails } from '../../../../lib/signup/rules';
+import { birthFromKoreanAge, gwApplyRow, gwSource, parseMbti, parseTails } from '../../../../lib/signup/rules';
 
 const fail = (message: string, status = 400) => NextResponse.json({ ok: false, message }, { status });
 
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
 
   const s = (k: string, max: number) => String(f.get(k) ?? '').trim().slice(0, max);
   const gender = s('gender', 1), name = s('name', 20), job = s('job', 30), ideal = s('ideal', 200), message = s('message', 300), mbti = parseMbti(s('mbti', 4)), traits = s('traits', 40);
-  const exposure = EXPOSURE[s('exposure', 10) as keyof typeof EXPOSURE];
+  const exposure = ''; // 촬영 노출 선택은 신청서에서 뺐다 (얼굴은 전부 모자이크)
   const age = Number(s('age', 3)), phone = formatPhone(s('phone', 20));
   const photos = [f.get('photo'), f.get('photo2')].filter((x): x is File => x instanceof File && x.size > 0).slice(0, 2);
   const source = gwSource(s('from', 20) || null, req.headers.get('user-agent') ?? ''); // 인스타 / QR
@@ -51,7 +51,6 @@ export async function POST(req: Request) {
   if (!isPhone(phone)) return fail('휴대폰 번호를 확인해주세요.');
   if (job.length < 2) return fail('직업을 적어주세요.');
   if (ideal.length < 2) return fail('이상형을 적어주세요.');
-  if (!exposure) return fail('촬영 노출 범위를 골라주세요.');
   if (mbti === null) return fail('MBTI는 ENFP처럼 4글자로 적어주세요. 모르면 비워두셔도 돼요.');
   if (tails === null) return fail('마주치고 싶지 않은 분의 휴대폰 뒷번호 4자리를 확인해주세요.');
   if (!photos.length || !(f.get('photo') instanceof File)) return fail('얼굴이 나온 사진을 1장 이상 올려주세요.');
