@@ -34,6 +34,8 @@ export default function Choice({ slug, view, onSaved, onPaper }: { slug: string;
   const saved = choice.done && !dirty;
 
   const partner = view.double ? view.team?.partner?.id : undefined;
+  const mate = view.double && view.team?.partner?.gender === 'f' ? '여사친' : '남사친'; // 파트너를 부르는 말
+  const recd = rec?.to ?? [];
   const locked = (id: string) => !!partner && !sel.includes(id) && (id === partner ? sel.length > 0 : sel.includes(partner));
   const toggle = (id: string) => {
     if (sel.includes(id)) { if (fire === id) setFire(null); return setSel(sel.filter((x) => x !== id)); }
@@ -77,15 +79,16 @@ export default function Choice({ slug, view, onSaved, onPaper }: { slug: string;
         </div>
         {recMsg && <small role="alert">{recMsg}</small>}
       </section>}
+      {recd.length > 0 && <p className="chc-recnote">✨ 내 {mate}이 추천해줬어요 <small>반짝이는 분을 확인해보세요</small></p>}
       <div className="chc-grid">
         {choice.candidates.map((c) => {
           const on = sel.includes(c.id), met = !!view.met[c.id];
           return (
-            <div key={c.id} className={`chc-cell${on ? ' on' : ''}${locked(c.id) ? ' lock' : ''}`}>
+            <div key={c.id} className={`chc-cell${on ? ' on' : ''}${locked(c.id) ? ' lock' : ''}${recd.includes(c.id) ? ' rec' : ''}`}>
               <button className="chc-pick" aria-pressed={on} aria-label={`${ho(c.gender, c.number)} ${on ? '선택 취소' : '선택'}`} onClick={() => toggle(c.id)}>
                 {on && <span className="chc-heart" aria-hidden="true">{partner ? '♥' : `${sel.indexOf(c.id) + 1}순위`}</span>}
                 {c.id === partner && <span className="chc-partner">파트너</span>}
-                {rec?.to.includes(c.id) && <span className="chc-rec">파트너 추천</span>}
+                {recd.includes(c.id) && <span className="chc-rec">✨ {mate} 추천</span>}
                 <Character shape={c.shape as Shape} color={c.color} acc={c.prop} size={72} delay={(c.number ?? 0) * 0.5} />
                 <b>{ho(c.gender, c.number)}</b>
                 <span>{c.keywords[0]}</span>

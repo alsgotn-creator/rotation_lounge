@@ -858,3 +858,11 @@ a.lp-card:active,.lp-apply:active{transform:scale(.985)}
 .tm-wc img{width:48px;height:64px;object-fit:cover;border-radius:10px}
 .tm-wc figcaption{display:grid;font-size:14px;font-weight:700;text-align:left}
 .tm-wc small{font-size:12px;font-weight:500;color:var(--mute)}
+
+/* 최종 선택: 파트너(남사친·여사친)가 추천해준 분 하이라이트 */
+.chc-recnote{margin:14px 16px 0;padding:10px 14px;border-radius:16px;background:#fff3e6;border:1px solid #f1c99b;color:#8a4b12;font-size:14px;font-weight:900;text-align:center}
+.chc-recnote small{display:block;margin-top:2px;font-size:12px;font-weight:700;opacity:.8}
+.chc-cell.rec .chc-pick{border-color:#f1b36b;background:#fff8ef;box-shadow:0 0 0 2px #f6c98d,0 0 20px -2px rgba(241,160,70,.55);animation:rec-glow 2.4s ease-in-out infinite}
+.chc-pick .chc-rec{background:#ffe9cf;border-color:#f1b36b;color:#8a4b12}
+@keyframes rec-glow{50%{box-shadow:0 0 0 2px #f6c98d,0 0 28px 2px rgba(241,160,70,.8)}}
+@media (prefers-reduced-motion:reduce){.chc-cell.rec .chc-pick{animation:none}}
