@@ -60,7 +60,7 @@ function FeedbackBox({ slug }: { slug: string }) {
 /** 나가기: 창을 닫는다. 브라우저가 닫기를 막으면(문자·카톡 링크로 연 탭) 첫 화면으로 보내고 기록을 남기지 않는다 */
 const leave = () => {
   window.close();
-  setTimeout(() => location.replace('/'), 150);
+  setTimeout(() => location.replace('/enter'), 150);
 };
 
 /** 마무리 신청(뒷풀이 · 모임 한 번 더 · 1:1 로테이션 · 나는솔로 토론회): 누르면 신청, 한 번 더 누르면 취소 */

@@ -35,7 +35,7 @@ export default async function Status({ params }: { params: Promise<{ token: stri
 
   return (
     <main>
-      <div className="nb"><Link className="bk" aria-label="처음으로" href="/"><Icon name="back" /></Link><div className="tt">신청 내역</div></div>
+      <div className="nb"><Link className="bk" aria-label="뒤로" href="/gwanghwamun"><Icon name="back" /></Link><div className="tt">신청 내역</div></div>
       <div className="bd" style={{ paddingTop: 14 }}>
         <span className="badge">{head.badge}</span>
         <h2 className="q" style={{ marginTop: 12 }}>{head.title}</h2>
