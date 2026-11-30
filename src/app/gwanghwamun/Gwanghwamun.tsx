@@ -195,7 +195,7 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
         <details className="faq"><summary>자주 묻는 질문</summary>
         <details><summary>혼자 가도 어색하지 않나요?</summary><p>대부분 혼자 오세요. 사전채팅으로 내 남·여사친과 먼저 인사해요. 당일엔 호스트가 현장을 이끌어요.</p></details>
         <details><summary>신청하면 바로 확정인가요?</summary><p>아니요. 호스트가 확인한 뒤 당일 안에 문자로 알려드려요. 입금까지 끝나면 확정이에요.</p></details>
-        <details><summary>환불은 어떻게 되나요?</summary><p>모임 7일 전(12/4)까지 100%, 5일 전(12/6)까지 50%, 4일 전(12/7)부터 환불 불가예요. 노쇼·당일 취소도 환불되지 않아요. 호스트 사정으로 취소되면 전액 환불해요.</p></details>
+        <details><summary>환불은 어떻게 되나요?</summary><p>모임 7일 전(12/10)까지 100%, 5일 전(12/12)까지 50%, 4일 전(12/13)부터 환불 불가예요. 노쇼·당일 취소도 환불되지 않아요. 호스트 사정으로 취소되면 전액 환불해요.</p></details>
         <details><summary>몇 명이 모이나요?</summary><p>최소 8 : 8로 열고, 최대 10 : 10까지 받아요. 최소 인원이 모이지 않아 취소되면 참가비는 전액 환불해요.</p></details>
         <details><summary>사전채팅이 뭐예요?</summary><p>모임 2일 전에 열리는 채팅방이에요. 랜덤으로 정해진 남사친·여사친과 이상형 이야기를 나누며 먼저 친해져요.</p></details>
         <details><summary>촬영하나요?</summary><p>콘텐츠를 남기기 위해 촬영하지만 얼굴은 전부 모자이크 합니다.</p></details>
@@ -218,7 +218,7 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
 
       <div className={`sticky${sticky ? ' on' : ''}`}>{closed
         ? <span className="gbtn p" aria-disabled="true">이번 모집은 마감됐어요</span>
-        : <a className="gbtn p" href="#apply-form" tabIndex={sticky ? 0 : -1}>신청하기 · 12/10 오전 9시 마감</a>}</div>
+        : <a className="gbtn p" href="#apply-form" tabIndex={sticky ? 0 : -1}>신청하기 · 12/16 오전 9시 마감</a>}</div>
       <div className={`gtoast${toast ? ' on' : ''}`} role="status" aria-live="polite">{toast}</div>
     </div>
   );

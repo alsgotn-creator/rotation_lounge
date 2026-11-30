@@ -116,7 +116,7 @@ export default function Choice({ slug, view, onSaved, onPaper }: { slug: string;
           <div className="grab" />
           <h3 id="chc-t">{ho(person.gender, person.number)}</h3>
           <p className="ds">대화하며 알게 된 정보예요.</p>
-          <div style={{ marginTop: 14 }}><Reveal p={view.met[person.id]} fresh={false} kw={person.keywords} noInfo={view.double} /></div>
+          <div style={{ marginTop: 14 }}><Reveal p={view.met[person.id]} fresh={false} kw={person.keywords} /></div>
           <div className="btn2" style={{ marginTop: 16, gridTemplateColumns: '1fr 1.6fr' }}>
             <button className="btn sub" onClick={() => setInfo(null)}>닫기</button>
             <button className="btn" onClick={() => { toggle(person.id); setInfo(null); }}>{sel.includes(person.id) ? '선택 취소' : '이 분 고르기'}</button>

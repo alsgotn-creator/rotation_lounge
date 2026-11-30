@@ -137,6 +137,14 @@ export default function Run({ slug, when }: { slug: string; when: string }) {
           </div>
         </section>
 
+        {double && <section className="run-card" style={{ marginTop: 18 }}>
+          <div className="run-h"><b>라운드별 게임 화면</b></div>
+          <p className="ds" style={{ margin: '6px 0 10px' }}>누르면 새 창에서 그 라운드 게임이 열려요. 이 창에서 넘기는 대로 열려 있는 모든 화면이 같이 바뀌고, 참가자는 보기만 해요.</p>
+          <div className="btn2" style={{ gridTemplateColumns: '1fr 1fr' }}>
+            {['포스트잇', '지목하기', '포스트잇', '테이블 게임', '지하철역'].map((t, i) => <a key={i} className="btn sub" style={{ height: 46, fontSize: 15, textAlign: 'center', lineHeight: '46px', textDecoration: 'none' }} href={`/gwanghwamun/screen?r=${i + 1}`} target="_blank" rel="noreferrer">{i + 1}라운드 · {t}</a>)}
+          </div>
+        </section>}
+
         {double && <>
           <p className="eb" style={{ marginTop: 26 }}>파트너 팀 ({v.teams.length})</p>
           {!current && <button className="btn" style={{ height: 46, fontSize: 15, marginBottom: 10 }} disabled={busy} onClick={() => pairTeams('best')}>{v.teams.length ? '가장 잘 맞는 짝으로 다시 매칭' : '파트너 매칭 · 가치관·MBTI 가장 잘 맞는 남녀끼리'}</button>}

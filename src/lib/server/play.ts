@@ -59,7 +59,7 @@ export async function computePlay(eventId: string, meId: string, now = Date.now(
   const choosing = !!me && ev.phase === 'choice';
   // 더블: 신상은 이성만 (상대 팀 이성 + 내 파트너). 파트너 정보는 전날부터 공개돼 있다
   const mateId = myTeam ? (myTeam.f === meId ? myTeam.m : myTeam.f) : null;
-  const pids = double ? [...ids.filter((id) => opposite.some((o) => o.id === id)), ...(mateId ? [mateId] : [])] : ids;
+  const pids = double ? [...(choosing ? opposite.map((o) => o.id) : ids.filter((id) => opposite.some((o) => o.id === id))), ...(mateId ? [mateId] : [])] : ids; // 최종선택에선 이성 전원의 정보를 연다
   const paperQ = (cols: string) => db().from('notes').select(cols).eq('event_id', eventId).eq('to_id', meId).eq('hidden', false).not('body', 'is', null).order('created_at');
 
   // 아래 조회는 서로 독립이다 → 한 번에 보낸다 (3초마다 14대가 부르는 길). 표·칸이 아직 없으면(마이그레이션 전) 각자 error 로 돌아와 건너뛴다.

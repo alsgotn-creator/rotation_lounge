@@ -29,9 +29,9 @@ describe('gwApplyRow', () => {
 });
 
 describe('isClosed (KST deadline)', () => {
-  test('open until 12/10 09:00 KST, closed from then', () => {
-    expect(isClosed(Date.parse('2026-12-10T08:59:00+09:00'))).toBe(false);
-    expect(isClosed(Date.parse('2026-12-10T09:10:00+09:00'))).toBe(true);
+  test('open until 12/16 09:00 KST, closed from then', () => {
+    expect(isClosed(Date.parse('2026-12-16T08:59:00+09:00'))).toBe(false);
+    expect(isClosed(Date.parse('2026-12-16T09:10:00+09:00'))).toBe(true);
   });
 });
 

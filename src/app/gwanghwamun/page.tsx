@@ -21,7 +21,7 @@ export default async function GwanghwamunPage() {
   const next = await nextGwanghwamun();
   const e = next?.event;
   const d = e ? new Date(e.starts_at) : null;
-  const day = d ? ko(d, { month: 'long', day: 'numeric', weekday: 'long' }) : ''; // 12월 11일 금요일
+  const day = d ? ko(d, { month: 'long', day: 'numeric', weekday: 'long' }) : ''; // 12월 17일 목요일
   const time = d ? ko(d, { hour: 'numeric', minute: d.getUTCMinutes() ? '2-digit' : undefined }) : ''; // 오후 7시
   return (<>
     {/* React 19가 <head>로 올려준다. 이 페이지에서만 쓰는 폰트 */}
