@@ -11,7 +11,10 @@ import { BUSINESS } from '../../../lib/signup/data';
 import type { Shape } from '../../../lib/domain/register';
 import Entry from './Entry';
 
-export const metadata: Metadata = { title: '라운지 · 플러팅 라운지', robots: { index: false } };
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const e = hasDb() ? await getEvent({ slug: (await params).slug }) : null;
+  return { title: `라운지 · ${e && isGwanghwamun(e) ? '광화문연가' : '플러팅 라운지'}`, robots: { index: false } };
+}
 export const dynamic = 'force-dynamic';
 
 // 참가자 전용 라운지: 사전 등록 → 대기실·자리 고르기. 라운드 화면은 계획서 Task 10에서 이어 붙인다.

@@ -21,7 +21,7 @@ type View = {
 };
 const PHASE_KO: [Phase, string][] = [['before', '시작 전'], ['talk', '대화'], ['choice', '최종 선택'], ['closing', '마무리']];
 
-export default function Run({ slug, when }: { slug: string; when: string }) {
+export default function Run({ slug, when, brand }: { slug: string; when: string; brand: string }) {
   const [v, setV] = useState<View | null>(null);
   const [offset, setOffset] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -230,7 +230,7 @@ export default function Run({ slug, when }: { slug: string; when: string }) {
               const mine = v.extras.matches.filter((m) => m.includes(x.id)).map((m) => byId.get(m[0] === x.id ? m[1] : m[0])!);
               const who = (o: typeof p) => ({ label: label(o), name: o.name, phone: v.extras.contacts[o.id]?.phone ?? '' });
               const fire = mine.find((o) => isBrave(x.id, o.id));
-              const text = mine.length ? matchSms(p.name, mine.map(who), fire && who(fire)) : noMatchSms(p.name);
+              const text = mine.length ? matchSms(p.name, mine.map(who), fire && who(fire), brand) : noMatchSms(p.name, brand);
               return (
                 <div key={x.id} className="person-row">
                   <div><b>{label(p)} {p.name} {mine.length ? '♥ 매칭' : ''}{fire ? ' 🔥' : ''}</b><span>{phone}</span></div>

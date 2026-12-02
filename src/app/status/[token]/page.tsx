@@ -9,7 +9,10 @@ import { ACCOUNT, BUSINESS, won } from '../../../lib/signup/data';
 import StatusActions from './StatusActions';
 import AutoRefresh from './AutoRefresh';
 
-export const metadata: Metadata = { title: '신청 내역 · 플러팅 라운지', robots: { index: false } };
+export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
+  const f = hasDb() ? await findByStatusToken((await params).token) : null;
+  return { title: `신청 내역 · ${f && isGwanghwamun(f.event) ? '광화문연가' : '플러팅 라운지'}`, robots: { index: false } };
+}
 export const dynamic = 'force-dynamic';
 
 const kDate = (d: string) => new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short' }).format(new Date(d + 'T12:00:00+09:00'));
