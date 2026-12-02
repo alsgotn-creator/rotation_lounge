@@ -16,7 +16,6 @@ async function shrink(file: File): Promise<Blob> {
 /** 광화문연가 신청서: 성별 · 이름 · 나이 · 직업 · MBTI · 연락처 · 키 · 자기소개 · 사진 1~2장. 입금은 수락 뒤에 안내한다 */
 export default function ApplyForm() {
   const [gender, setGender] = useState<'f' | 'm' | ''>('');
-  const [drink, setDrink] = useState('');
   const [agree, setAgree] = useState({ privacy: false, refund: false });
   const [photos, setPhotos] = useState<(File | null)[]>([null, null]);
   const [previews, setPreviews] = useState(['', '']);
@@ -36,15 +35,14 @@ export default function ApplyForm() {
     e.preventDefault(); setErr('');
     if (!gender) return setErr('성별을 골라주세요.');
     if (!photos[0]) return setErr('얼굴이 나온 사진을 1장 이상 올려주세요.');
-    if (!drink) return setErr('당일 음주 여부를 골라주세요.');
     if (!agree.privacy) return setErr('개인정보 수집·이용에 동의해주세요.');
     if (!agree.refund) return setErr('환불 정책에 동의해주세요.');
     const fd = new FormData(e.currentTarget);
     fd.set('gender', gender);
-    // 음주 여부와 동의 기록을 둘 칸이 아직 없어서 호스트가 보는 글 뒤에 붙인다
-    // shortcut: applications 에 drink·consent 칸이 생기면 따로 보내기
+    // 동의 기록을 둘 칸이 아직 없어서 호스트가 보는 글 뒤에 붙인다
+    // shortcut: applications 에 consent 칸이 생기면 따로 보내기
     fd.set('message', `${String(fd.get('message') ?? '').trim()}
-[음주] ${drink === 'y' ? '맥주정도는 마시죠' : '음료나 물 마실게요'} · [동의] 개인정보·환불정책`.trim());
+[동의] 개인정보·환불정책`.trim());
     fd.set('from', new URLSearchParams(location.search).get('from') ?? ''); // 리틀리 링크는 ?from=insta
     const imgs = await Promise.all(photos.filter((p): p is File => !!p).map(shrink));
     if (imgs.reduce((n, b) => n + b.size, 0) > 4_200_000) return setErr('사진이 너무 커요. 다른 사진을 골라주세요.');
@@ -106,13 +104,6 @@ export default function ApplyForm() {
       <label><span className="qn">3. 마주치고 싶지 않은 사람의 뒷번호를 입력해주세요 (선택)</span>
         <input name="avoidTails" inputMode="numeric" maxLength={40} placeholder="휴대폰 뒷번호 4자리, 여러 명이면 쉼표로 (예: 1234, 5678)" /></label>
 
-      <fieldset>
-        <legend className="qn">당일 음주 여부를 알려주세요</legend>
-        <div className="seg">
-          {([['y', '맥주정도는 마시죠'], ['n', '음료나 물 마실게요']] as const).map(([v, l]) => <button type="button" key={v} aria-pressed={drink === v} onClick={() => setDrink(v)}>{l}</button>)}
-        </div>
-        <p className="fine">이번 모임에서는 참가자분들을 위해 맥주를 준비할 예정이에요. (제로콜라·생수 가능)<br />※ 다과 및 주류 수량 파악을 위한 단순 참고용이며, 선정 결과와는 무관합니다.</p>
-      </fieldset>
 
       <details>
         <summary>개인정보 수집·이용 동의 (필수)</summary>

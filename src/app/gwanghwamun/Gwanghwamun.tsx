@@ -163,7 +163,7 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
           <li>혼자 와도, 친구와 와도 OK</li>
           <li>피하고 싶은 회사 동료를 알려주시면 필터링해드려요</li>
           <li>제출한 사진, 정보는 모임 후 7일 이내에 폐기돼요</li>
-          <li>음료는 무제한이지만 1만원 내외 음식 1인분만 부탁드려요<br />(맥주, 제로콜라, 생수 제공 · 배달 가능)</li>
+          <li>음료는 무제한이지만 1만원 내외 음식 1인분만 부탁드려요<br />(음료 제공 · 배달 가능)</li>
         </ul>
       </section>
 
