@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Gwanghwamun from './Gwanghwamun';
 import { nextGwanghwamun } from '../../lib/server/signup';
-import { INFO } from './config';
+import { INFO, seatsLeft } from './config';
 import './gw.css';
 
 export const revalidate = 60; // 남은 자리는 1분마다 새로
@@ -29,7 +29,7 @@ export default async function GwanghwamunPage() {
     <Gwanghwamun
       startsAt={e?.starts_at ?? null}
       serverNow={Date.now()}
-      seats={next ? { f: next.session.seatsF, m: next.session.seatsM } : null} // 실제 신청 기준 남은 자리 (1분마다 갱신)
+      seats={next ? seatsLeft(next.session) : null} // 앱 신청 + 인스타 신청 기준 남은 자리 (1분마다 갱신)
       day={day}
       time={time}
       info={INFO}

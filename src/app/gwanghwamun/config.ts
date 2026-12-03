@@ -16,3 +16,7 @@ export const INFO: [string, string][] = [
 export const isClosed = (now: number) => now >= Date.parse(APPLY_END);
 
 export const won = (n: number) => `${n.toLocaleString('ko-KR')}원`;
+
+/** 인스타 DM 등 앱 밖에서 받은 신청 (성별별 인원). 앱 신청과 합쳐 남은 자리를 센다. 앱 밖 신청이 늘면 여기만 고친다 */
+export const OFFLINE_TAKEN = { f: 4, m: 2 };
+export const seatsLeft = (s: { seatsF: number; seatsM: number }) => ({ f: Math.max(0, s.seatsF - OFFLINE_TAKEN.f), m: Math.max(0, s.seatsM - OFFLINE_TAKEN.m) });

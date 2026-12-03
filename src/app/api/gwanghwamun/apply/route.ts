@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { db, hasDb, PHOTO_BUCKET } from '../../../../lib/server/supabase';
 import { hash, newToken } from '../../../../lib/server/auth';
 import { nextGwanghwamun } from '../../../../lib/server/signup';
-import { APPLY_END } from '../../../gwanghwamun/config';
+import { APPLY_END, seatsLeft } from '../../../gwanghwamun/config';
 import { birthError, formatPhone, isName, isPhone } from '../../../../lib/signup/validate';
 import { birthFromKoreanAge, gwApplyRow, gwSource, parseMbti, parseTails } from '../../../../lib/signup/rules';
 
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
   const { event, session } = next;
   if (session.closed) return fail('이번 모임은 신청이 마감됐어요.');
   if (gender !== 'f' && gender !== 'm') return fail('성별을 골라주세요.');
-  if ((gender === 'f' ? session.seatsF : session.seatsM) === 0) return fail('이 성별은 자리가 다 찼어요.');
+  if (seatsLeft(session)[gender] === 0) return fail('이 성별은 자리가 다 찼어요.');
   if (!isName(name)) return fail('이름을 확인해주세요.');
   if (!(Number.isInteger(age) && age >= 19 && age <= 60)) return fail('나이를 숫자로 적어주세요.');
   const year = Number(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric' }).format(new Date()));
