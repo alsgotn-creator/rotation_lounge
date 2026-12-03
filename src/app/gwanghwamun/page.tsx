@@ -29,6 +29,7 @@ export default async function GwanghwamunPage() {
     <Gwanghwamun
       startsAt={e?.starts_at ?? null}
       serverNow={Date.now()}
+      seats={next ? { f: next.session.seatsF, m: next.session.seatsM } : null} // 실제 신청 기준 남은 자리 (1분마다 갱신)
       day={day}
       time={time}
       info={INFO}

@@ -4,7 +4,7 @@ import ApplyForm from './ApplyForm';
 import { APPLY_END, isClosed, PRICE, won } from './config';
 
 const IG = 'pov.love.archive';
-type Props = { startsAt: string | null; day: string; time: string; info: [string, string][]; serverNow: number };
+type Props = { startsAt: string | null; day: string; time: string; info: [string, string][]; serverNow: number; seats: { f: number; m: number } | null };
 
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const NS = 'http://www.w3.org/2000/svg';
@@ -15,7 +15,7 @@ function left(at: number) {
   return s > 0 ? [s / 86400, (s / 3600) % 24, (s / 60) % 60, s % 60].map(Math.floor) : null;
 }
 
-export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Props) {
+export default function Gwanghwamun({ startsAt, day, time, info, serverNow, seats }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [count, setCount] = useState<number[] | null | undefined>(undefined); // undefined: 첫 렌더(서버와 같게 '--')
   const [sticky, setSticky] = useState(false);
@@ -124,6 +124,7 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
           <div className="count" aria-hidden="true">
             {['일', '시간', '분', '초'].map((u, i) => <div key={u}><b>{count ? String(count[i]).padStart(2, '0') : '--'}</b><span>{u}</span></div>)}
           </div>
+          {seats && <p className="seats">남은 자리 · 여성 <b>{seats.f}</b>명 · 남성 <b>{seats.m}</b>명</p>}
         </> : <p className="gdate">다음 모임<em>곧 공개돼요</em></p>}
       </section>
 
@@ -218,7 +219,7 @@ export default function Gwanghwamun({ startsAt, day, time, info, serverNow }: Pr
 
       <div className={`sticky${sticky ? ' on' : ''}`}>{closed
         ? <span className="gbtn p" aria-disabled="true">이번 모집은 마감됐어요</span>
-        : <a className="gbtn p" href="#apply-form" tabIndex={sticky ? 0 : -1}>신청하기 · 12/16 오전 9시 마감</a>}</div>
+        : <a className="gbtn p" href="#apply-form" tabIndex={sticky ? 0 : -1}>신청하기{seats ? ` · 여 ${seats.f} · 남 ${seats.m}자리 남음` : ' · 12/16 오전 9시 마감'}</a>}</div>
       <div className={`gtoast${toast ? ' on' : ''}`} role="status" aria-live="polite">{toast}</div>
     </div>
   );

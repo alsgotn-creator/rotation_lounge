@@ -162,3 +162,6 @@ body:has(.gw){background:#080C18}
 .gw .end .closed{margin-top:18px;color:var(--text);font-weight:500}
 .gw .sticky span.gbtn{opacity:.6;cursor:not-allowed}
 .gw footer .film{margin-top:6px;font-size:13px}
+
+.gw .seats{margin-top:14px;text-align:center;font-size:15px;color:var(--text)}
+.gw .seats b{color:var(--amber);font-size:18px}
